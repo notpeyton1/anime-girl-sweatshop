@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Girl Sweatshop</title>
+<meta name="claude:search" content="A retro early-2000s style personal homepage for an anime artist, like a GeoCities or MySpace page. Has a tiled starry background, scrolling marquee, bevelled buttons, a gallery, a practice checklist, a guestbook and a visit counter. An Amp Lab plays a demo riff or live guitar and bass input, draws the sound as waves, bars or rings, and adds pedal-style distortion. A Customize panel changes colors, fonts, layout and text.">
+<style>
+/* Layout idea: tiled background, one framed page, left nav / main / right widgets, all colors come from variables set by the Customize panel. */
+:root{
+  --bg:#2b1b5c; --page:#fff4fa; --text:#3a1f4a; --link:#c2185b; --accent:#ff4fa3;
+  --font:Verdana,Geneva,sans-serif; --bstyle:ridge;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:16px;background-color:var(--bg);color:var(--text);font:14px/1.55 var(--font)}
+a{color:var(--link);font-weight:bold}
+a:hover{background:var(--accent);color:#fff}
+img{max-width:100%}
+:focus-visible{outline:3px dashed #ffeb3b;outline-offset:2px}
+h1,h2,h3{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body[data-pattern="stars"]{background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px}
+body[data-pattern="checker"]{background-image:conic-gradient(rgba(255,255,255,.18) 25%,transparent 0 50%,rgba(255,255,255,.18) 0 75%,transparent 0);background-size:40px 40px}
+body[data-pattern="stripes"]{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 14px,transparent 14px 28px)}
+body[data-pattern="dots"]{background-image:radial-gradient(circle,var(--accent) 0 4px,transparent 4.5px);background-size:32px 32px}
+</style>
+</head>
+<body data-pattern="stars" data-layout="3">
+
+<style>
+.page{max-width:880px;margin:0 auto}
+.box{background:var(--page);border:4px var(--bstyle) var(--accent);margin-bottom:12px}
+.box > h2{background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 55%,#000));color:#fff;font:bold 13px var(--font);padding:3px 8px;text-shadow:1px 1px 0 rgba(0,0,0,.45);letter-spacing:.5px}
+.box > .in{padding:10px 12px}
+.banner{text-align:center;padding:14px 10px 10px}
+.banner h1{font:normal clamp(1.9rem,7vw,3.2rem)/1.05 Impact,'Arial Black',sans-serif;color:var(--accent);text-shadow:3px 3px 0 var(--text);letter-spacing:1px;overflow-wrap:anywhere}
+.banner p{margin:8px 0 0;font-style:italic}
+.marq{overflow:hidden;white-space:nowrap;background:var(--text);color:#ffeb3b;font-weight:bold;padding:3px 0;border-top:2px solid var(--accent)}
+.marq span{display:inline-block;padding-left:100%;animation:scrl 18s linear infinite}
+@keyframes scrl{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marq{white-space:normal;text-align:center}.marq span{padding-left:0}}
+.construct{background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#222 12px 24px);color:#fff;text-align:center;font-weight:bold;padding:4px;margin-bottom:12px}
+.construct b{background:#222;padding:1px 10px}
+</style>
+<div class="page">
+  <div class="box" style="margin-bottom:0">
+    <div class="banner">
+      <h1 id="siteName">Anime Girl Sweatshop</h1>
+      <p id="tagline"></p>
+    </div>
+    <div class="marq" id="marq"><span id="marqText"></span></div>
+  </div>
+  <div class="construct" style="margin-top:12px"><b>UNDER CONSTRUCTION</b> new pages coming soon</div>
+
+<style>
+.cols{display:grid;gap:12px;align-items:start}
+.cols > .L{grid-area:l}.cols > .M{grid-area:m;min-width:0}.cols > .R{grid-area:r}
+body[data-layout="3"] .cols{grid-template-columns:150px minmax(0,1fr) 170px;grid-template-areas:"l m r"}
+body[data-layout="2"] .cols{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"l m" "l r"}
+body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "m" "r"}
+@media (max-width:719px){.cols{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"l" "m" "r"!important}}
+.nav{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media (max-width:719px){.nav{grid-template-columns:repeat(2,1fr)}}
+.nav a,.btn{display:block;text-align:center;text-decoration:none;font:bold 13px var(--font);color:#fff;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 60%,#000));border:3px outset var(--accent);padding:5px 8px;cursor:pointer}
+.nav a:hover,.btn:hover{filter:brightness(1.15);background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 60%,#000))}
+.nav a:active,.btn:active{border-style:inset}
+.links{margin:0;padding-left:16px;font-size:12px}
+.links li{margin-bottom:6px}
+</style>
+  <div class="cols">
+    <aside class="L">
+      <div class="box"><h2>~ Menu ~</h2><div class="in">
+        <ul class="nav">
+          <li><a href="#welcome">Home</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#amplab">Amp Lab</a></li>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#guestbook" data-gb>Guestbook</a></li>
+        </ul>
+      </div></div>
+      <div class="box"><h2>~ Cool links ~</h2><div class="in">
+        <ul class="links">
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">Learn web dev (MDN)</a></li>
+          <li><a href="https://www.freecodecamp.org/">freeCodeCamp</a></li>
+          <li><a href="https://ko-fi.com/">Ko-fi</a></li>
+        </ul>
+      </div></div>
+    </aside>
+
+    <main class="M">
+
+<style>
+.new{background:#ff1744;color:#fff;font:bold 11px var(--font);padding:1px 5px;margin-right:6px;animation:blk 1s steps(2) infinite}
+@keyframes blk{50%{opacity:0}}
+.welcome p{margin:0 0 8px}
+</style>
+      <section class="box welcome" id="welcome"><h2>~*~ Welcome ~*~</h2><div class="in">
+        <p><span class="new">NEW!</span>Hi, thanks for stopping by my page!</p>
+        <p>I'm teaching myself to draw anime characters over winter break. Everything here is original. Check the gallery, follow my practice list, and sign the guestbook.</p>
+        <p style="margin:0"><small>Tip: hit the <b>Customize</b> button at the bottom right to change how this whole page looks.</small></p>
+      </div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pic{border:3px double var(--accent);background:#fff;padding:4px;text-align:center}
+.fr{aspect-ratio:3/4;display:grid;place-items:center;background:conic-gradient(#f3d9e6 25%,#fff 0 50%,#f3d9e6 0 75%,#fff 0) 0 0/20px 20px;color:#9a6a85;font-size:12px;padding:6px}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.pic h3{font:bold 12px var(--font);margin-top:4px;color:var(--text)}
+.pic p{margin:0;font-size:11px;color:#6b5577}
+.adder{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adder p{margin:0;flex:1 1 200px;font-size:12px}
+.adder input{display:none}
+.adder .btn{display:inline-block}
+</style>
+      <section class="box" id="gallery"><h2>~ My Gallery ~</h2><div class="in">
+        <p style="margin-top:0">Checkered boxes are empty slots waiting for my drawings.</p>
+        <div class="grid" id="grid"></div>
+        <div class="adder">
+          <p>Try it: choose a picture from your device to preview it here. It is not saved.</p>
+          <label class="btn" for="pick" id="pickLabel" tabindex="0">Preview a drawing</label>
+          <input type="file" id="pick" accept="image/*" multiple>
+        </div>
+      </div></section>
+
+<style>
+.about-text{white-space:pre-line;margin:0 0 10px}
+.facts{display:grid;gap:4px;font-size:12px}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--accent);padding-bottom:3px}
+.facts span{text-align:right}
+</style>
+      <section class="box" id="about"><h2>~*~ About me ~*~</h2><div class="in">
+        <p class="about-text" id="aboutText"></p>
+        <div class="facts">
+          <div><b>Started drawing:</b><span>December 2026</span></div>
+          <div><b>Style:</b><span>Anime, original characters</span></div>
+          <div><b>Goal:</b><span>One finished character a week</span></div>
+        </div>
+      </div></section>
+
+<style>
+.meter{border:2px inset #999;background:#fff;height:16px;margin:4px 0 10px}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,color-mix(in srgb,var(--accent) 60%,#000) 8px 10px)}
+.wk{margin-bottom:10px}
+.wk h3{font:bold 13px var(--font);color:var(--link)}
+.wk label{display:flex;gap:8px;align-items:flex-start;padding:2px 0;cursor:pointer}
+.wk input{margin-top:3px;accent-color:var(--accent);flex:none}
+.wk input:checked + span{text-decoration:line-through;opacity:.6}
+</style>
+      <section class="box" id="practice"><h2>~ Practice Log ~</h2><div class="in">
+        <b id="count">0 of 16 done</b>
+        <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+        <div id="steps"></div>
+      </div></section>
+
+<style>
+#amplab label{display:block;font-weight:bold;font-size:12px;margin-bottom:2px}
+#amplab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;margin:10px 0}
+#amplab select{width:100%;padding:4px;font:13px var(--font);border:2px inset #999;background:#fff;color:#222}
+#amplab input[type=range]{width:100%;accent-color:var(--accent)}
+#amplab input[type=file]{font:12px var(--font);width:100%}
+#amplab fieldset{margin:0;padding:4px 8px 6px;border:2px dotted var(--accent)}
+#amplab fieldset label{display:inline-block;margin-right:12px;font-weight:normal;cursor:pointer}
+#amplab output{font-weight:normal;color:#6b5577}
+#amplab .btn{display:inline-block;margin:2px 6px 2px 0}
+#amplab .chk{display:flex;align-items:flex-start;gap:6px;font-weight:normal;cursor:pointer}
+#amplab .chk input{margin-top:2px;accent-color:var(--accent)}
+.stage{background:#0b0a1a;border:3px inset #999;margin:8px 0}
+.stage canvas{display:block;width:100%;height:230px}
+.stage:fullscreen{border:0;margin:0}
+.stage:fullscreen canvas{height:100vh}
+.lamp{display:inline-block;font:bold 11px var(--font);padding:1px 6px;border:2px inset #999;background:#4a1a22;color:#8a5a63}
+.lamp.on{background:#ff1744;color:#fff}
+#ampMsg{min-height:1.4em;font-weight:bold;color:var(--link);margin:4px 0}
+#amplab details{margin-top:8px;font-size:12px}
+#amplab details p{margin:6px 0}
+#amplab summary{cursor:pointer}
+</style>
+      <section class="box" id="amplab"><h2>~*~ Amp Lab ~*~</h2><div class="in">
+        <p style="margin:0">Plug in a guitar or bass, watch the sound move, and add pedal-style distortion. No gear handy? The demo riff plays a built-in sound so you can try every control.</p>
+        <div class="ctl">
+          <fieldset><legend>Instrument</legend>
+            <label><input type="radio" name="inst" value="guitar" checked> Guitar</label>
+            <label><input type="radio" name="inst" value="bass"> Bass</label>
+          </fieldset>
+          <div><label for="src">Sound source</label>
+            <select id="src"><option value="demo">Demo riff</option><option value="live">Live input (interface)</option><option value="file">Audio file</option></select></div>
+          <div id="devRow" hidden><label for="dev">Input device</label>
+            <select id="dev"><option value="">Default input</option></select></div>
+          <div id="fileRow" hidden><label for="af">Audio file</label>
+            <input type="file" id="af" accept="audio/*"></div>
+        </div>
+        <button class="btn" type="button" id="go">Start</button>
+        <button class="btn" type="button" id="fs">Fullscreen</button>
+        <span class="lamp" id="peak">PEAK</span>
+        <div id="ampMsg" aria-live="polite"></div>
+        <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Live sound visualizer"></canvas></div>
+        <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+        <div class="ctl">
+          <div><label for="viz">Visual</label>
+            <select id="viz"><option value="scope">Waveform</option><option value="bars">Spectrum bars</option><option value="rings">Aura rings</option></select></div>
+          <div><label for="vsrc">Show</label>
+            <select id="vsrc"><option value="wet">Sound after pedal</option><option value="dry">Clean sound</option></select></div>
+          <div><label for="dtype">Pedal type</label>
+            <select id="dtype"><option value="overdrive">Overdrive</option><option value="distortion">Distortion</option><option value="fuzz">Fuzz</option></select></div>
+        </div>
+        <div class="ctl">
+          <div><label for="gain">Input gain <output id="gainO"></output></label><input type="range" id="gain" min="0" max="300" value="100"></div>
+          <div><label for="drive">Drive <output id="driveO"></output></label><input type="range" id="drive" min="0" max="100" value="60"></div>
+          <div><label for="tone">Tone <output id="toneO"></output></label><input type="range" id="tone" min="0" max="100" value="60"></div>
+          <div><label for="mix">Blend, clean to distorted <output id="mixO"></output></label><input type="range" id="mix" min="0" max="100" value="100"></div>
+          <div><label for="vol">Volume <output id="volO"></output></label><input type="range" id="vol" min="0" max="100" value="50"></div>
+        </div>
+        <div class="ctl">
+          <label class="chk"><input type="checkbox" id="byp"> Bypass pedal (clean sound only)</label>
+          <label class="chk"><input type="checkbox" id="mon" checked> Hear it through my speakers or headphones</label>
+        </div>
+        <audio id="aud" loop></audio>
+        <details>
+          <summary><b>How to plug it in</b></summary>
+          <p><b>Easiest:</b> guitar or bass, then a 1/4" cable, into your USB audio interface's instrument input, then USB to your computer. This page works as your pedal, so you don't need an amp.</p>
+          <p><b>With an amp:</b> plug into the amp, then run the amp's <b>line out</b> or <b>headphone out</b> to the interface. Never connect an amp's speaker output to your interface or computer, because it can damage them.</p>
+          <p><b>Live input needs your own copy of this page.</b> Browsers block audio input inside Claude's preview. Open the saved file in Chrome or Edge, or host it on your own site, pick Live input, choose your interface, and wear headphones so the speakers don't squeal.</p>
+          <p><b>Delay:</b> a browser adds a little lag. To play, listen through your real amp. Use this page to watch and to hear distortion ideas.</p>
+        </details>
+      </div></section>
+
+<style>
+#guestbook form{display:grid;gap:6px;margin-bottom:10px}
+#guestbook input[type=text],#guestbook textarea{font:13px var(--font);border:2px inset #999;padding:4px;width:100%;background:#fff;color:#222}
+#guestbook .btn{width:fit-content}
+.entry{border-top:1px dotted var(--accent);padding:6px 0;overflow-wrap:anywhere}
+.entry small{color:#6b5577}
+</style>
+      <section class="box" id="guestbook"><h2>~*~ Guestbook ~*~</h2><div class="in">
+        <form id="gbForm">
+          <label for="gbName"><b>Your name:</b></label>
+          <input type="text" id="gbName" maxlength="30" required>
+          <label for="gbMsg"><b>Message:</b></label>
+          <textarea id="gbMsg" rows="3" maxlength="300" required></textarea>
+          <button class="btn" type="submit">Sign it!</button>
+        </form>
+        <small>Entries are saved on this device only, so only you can see them.</small>
+        <div id="gbList"></div>
+      </div></section>
+    </main>
+
+    <aside class="R">
+<style>
+.digits{display:flex;gap:2px;justify-content:center;margin:4px 0}
+.digits b{background:#000;color:#39ff14;font:bold 18px 'Courier New',monospace;padding:2px 5px;border:1px solid #555}
+.badge{display:inline-block;font:bold 10px Verdana,sans-serif;border:2px outset #ccc;background:#ddd;color:#222;padding:2px 5px;margin:2px 0}
+.tip .btn{margin-top:6px}
+.tip small{display:block;margin-top:6px}
+</style>
+      <div class="box" id="counterBox"><h2>~ Visits ~</h2><div class="in" style="text-align:center">
+        <div class="digits" id="digits" aria-label="Visit counter"></div>
+        <small>your visits on this device</small>
+      </div></div>
+      <div class="box tip"><h2>~ Tip Jar ~</h2><div class="in" style="text-align:center">
+        <small>Like my art? Send a tip!</small>
+        <a class="btn" id="tipBtn" href="#tip-note">Support my art</a>
+        <small id="tipNote">Link not set yet. Add yours in Customize.</small>
+      </div></div>
+      <div class="box"><h2>~ Badges ~</h2><div class="in" style="text-align:center">
+        <span class="badge">Best viewed in ANY browser</span><br>
+        <span class="badge">Made by hand</span><br>
+        <span class="badge">800 x 600 4eva</span>
+      </div></div>
+    </aside>
+  </div>
+  <p style="text-align:center;color:#fff;font-size:12px;margin:14px 0 70px">&copy; 2026 all art is original &bull; <a href="#welcome" style="color:#ffeb3b">back to top</a></p>
+</div>
+
+<style>
+#cuBtn{position:fixed;right:14px;bottom:14px;z-index:20;padding:8px 14px;font:bold 13px var(--font);color:#fff;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 60%,#000));border:3px outset var(--accent);cursor:pointer}
+#cu{position:fixed;right:14px;bottom:60px;z-index:20;width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:#fff;color:#222;border:4px ridge var(--accent);padding:10px;font:13px var(--font);box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+#cu[hidden]{display:none}
+#cu h2{font:bold 14px var(--font);margin-bottom:8px;background:none;color:#222;text-shadow:none;padding:0}
+.row{display:grid;gap:2px;margin-bottom:8px}
+.row.inline{display:flex;align-items:center;gap:8px}
+#cu input[type=text],#cu textarea,#cu select{font:13px var(--font);width:100%;padding:4px;border:2px inset #999;background:#fff;color:#222}
+#cu input[type=color]{width:100%;height:32px;padding:0;border:2px inset #999;background:#fff}
+#cu hr{border:0;border-top:2px dotted var(--accent);margin:10px 0}
+#cu .btn{display:inline-block;margin:2px 4px 2px 0}
+#cu small{color:#555}
+</style>
+<button id="cuBtn" type="button" aria-expanded="false" aria-controls="cu">Customize</button>
+<div id="cu" hidden role="dialog" aria-label="Customize this page">
+  <h2>Customize this page</h2>
+  <div id="fields"></div>
+  <hr>
+  <b>Save or move your settings</b><br>
+  <small>Copy this text to keep a backup. Paste a saved one and press Load to bring it back.</small>
+  <div class="row"><textarea id="io" rows="4" aria-label="Settings text"></textarea></div>
+  <button class="btn" type="button" id="cpBtn">Copy</button>
+  <button class="btn" type="button" id="ldBtn">Load</button>
+  <button class="btn" type="button" id="rsBtn">Reset all</button>
+  <div><small id="ioMsg"></small></div>
+</div>
+
+<script>
+/* ===== EDIT ME: starting settings. The Customize button changes these live. ===== */
+var DEFAULTS = {
+  name: 'Anime Girl Sweatshop',
+  tagline: 'original anime girls, drawn by me while I learn',
+  marquee: 'RIP No Judgement Zone, Work In Progress',
+  about: 'Hi! I am a law student who draws to unwind.\nI am teaching myself anime-style character art and this page tracks my progress.\nEdit this text in Customize to tell your own story.',
+  bg: '#2b1b5c', page: '#fff4fa', text: '#3a1f4a', link: '#c2185b', accent: '#ff4fa3',
+  font: 'verdana', pattern: 'stars', border: 'ridge', layout: '3',
+  marqueeOn: true, counterOn: true, guestbookOn: true,
+  tip: ''
+};
+/* ===== EDIT ME: gallery slots. Add {title, note} lines to add slots. ===== */
+var GALLERY = [
+  {title:'Character 01', note:'name + one fun fact'},
+  {title:'Character 02', note:'name + one fun fact'},
+  {title:'Character 03', note:'name + one fun fact'},
+  {title:'Character 04', note:'name + one fun fact'},
+  {title:'Character 05', note:'name + one fun fact'},
+  {title:'Character 06', note:'name + one fun fact'}
+];
+/* ===== EDIT ME: practice plan checklist. ===== */
+var PLAN = [
+  {t:'Week 1', s:'Shapes and faces', i:['Draw 20 circles and ovals freehand','Practice head construction 10 times','Place eyes, nose and mouth on guide lines','Draw one face from the front']},
+  {t:'Week 2', s:'Eyes and hair', i:['Fill a page with eyes from different angles','Draw hair as 3 big flowing shapes','Try 3 hairstyles on one face','Finish one full head you like']},
+  {t:'Week 3', s:'Bodies and poses', i:['Draw a stick-figure pose 10 times','Add shapes for shoulders, torso and hips','Draw hands as boxes and cylinders','Sketch one standing character']},
+  {t:'Week 4', s:'Finish a character', i:['Design an original character with a name','Do clean line art over your sketch','Add flat colors','Add it to the gallery']}
+];
+
+var FONTS = {
+  verdana:"Verdana,Geneva,sans-serif",
+  comic:"'Comic Sans MS','Comic Neue','Chalkboard SE',cursive",
+  times:"'Times New Roman',Times,serif",
+  courier:"'Courier New',Courier,monospace",
+  georgia:"Georgia,serif",
+  trebuchet:"'Trebuchet MS',Tahoma,sans-serif"
+};
+var FIELDS = [
+  {k:'name', l:'Site name', t:'text'},
+  {k:'tagline', l:'Tagline', t:'text'},
+  {k:'marquee', l:'Scrolling text', t:'text'},
+  {k:'about', l:'About me text', t:'area'},
+  {k:'bg', l:'Outside background color', t:'color'},
+  {k:'page', l:'Page color', t:'color'},
+  {k:'text', l:'Text color', t:'color'},
+  {k:'link', l:'Link color', t:'color'},
+  {k:'accent', l:'Accent color (buttons, borders)', t:'color'},
+  {k:'pattern', l:'Background pattern', t:'sel', o:{stars:'Stars',checker:'Checkerboard',stripes:'Stripes',dots:'Polka dots',plain:'Plain'}},
+  {k:'font', l:'Font', t:'sel', o:{verdana:'Verdana',comic:'Comic Sans',times:'Times New Roman',courier:'Courier',georgia:'Georgia',trebuchet:'Trebuchet'}},
+  {k:'border', l:'Border style', t:'sel', o:{ridge:'Ridge',outset:'Outset',double:'Double',solid:'Solid',dashed:'Dashed',dotted:'Dotted'}},
+  {k:'layout', l:'Layout', t:'sel', o:{'3':'3 columns','2':'2 columns','1':'1 column'}},
+  {k:'marqueeOn', l:'Show scrolling text', t:'chk'},
+  {k:'counterOn', l:'Show visit counter', t:'chk'},
+  {k:'guestbookOn', l:'Show guestbook', t:'chk'},
+  {k:'tip', l:'Tip jar link (https://...)', t:'text'}
+];
+
+var KEY = 'sketchbook-settings-v3', OLDKEY = 'sketchbook-settings-v2';
+var S = {}, k;
+for (k in DEFAULTS) S[k] = DEFAULTS[k];
+function clean(v, f) {
+  if (f.t === 'color') return /^#[0-9a-f]{6}$/i.test(v) ? v : null;
+  if (f.t === 'sel') return (v in f.o) ? String(v) : null;
+  if (f.t === 'chk') return v === true || v === false ? v : null;
+  return typeof v === 'string' ? v.slice(0, 600) : null;
+}
+function merge(obj) {
+  FIELDS.forEach(function (f) {
+    if (obj && f.k in obj) { var c = clean(obj[f.k], f); if (c !== null) S[f.k] = c; }
+  });
+}
+try {
+  var raw = localStorage.getItem(KEY);
+  if (raw) merge(JSON.parse(raw));
+  else {
+    /* carry over older saved settings, but use the new site name and scrolling text */
+    var old = localStorage.getItem(OLDKEY);
+    if (old) { var ob = JSON.parse(old); delete ob.name; delete ob.marquee; merge(ob); }
+  }
+} catch (e) {}
+function $(id) { return document.getElementById(id); }
+
+function apply() {
+  var r = document.documentElement.style;
+  r.setProperty('--bg', S.bg); r.setProperty('--page', S.page); r.setProperty('--text', S.text);
+  r.setProperty('--link', S.link); r.setProperty('--accent', S.accent);
+  r.setProperty('--font', FONTS[S.font]); r.setProperty('--bstyle', S.border);
+  document.body.setAttribute('data-pattern', S.pattern);
+  document.body.setAttribute('data-layout', S.layout);
+  $('siteName').textContent = S.name;
+  $('tagline').textContent = S.tagline;
+  $('marqText').textContent = S.marquee;
+  $('marq').hidden = !S.marqueeOn;
+  $('aboutText').textContent = S.about;
+  $('counterBox').hidden = !S.counterOn;
+  $('guestbook').hidden = !S.guestbookOn;
+  document.querySelectorAll('[data-gb]').forEach(function (a) { a.parentNode.hidden = !S.guestbookOn; });
+  var tip = $('tipBtn'), note = $('tipNote');
+  if (/^https:\/\/\S+$/i.test(S.tip)) { tip.href = S.tip; tip.target = '_blank'; tip.rel = 'noopener'; note.hidden = true; }
+  else { tip.href = '#tip-note'; tip.removeAttribute('target'); note.hidden = false; }
+  $('io').value = JSON.stringify(S);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* Customize panel */
+var fieldsEl = $('fields');
+FIELDS.forEach(function (f) {
+  var row = document.createElement('div');
+  row.className = 'row' + (f.t === 'chk' ? ' inline' : '');
+  var id = 'f-' + f.k, lab = document.createElement('label');
+  lab.htmlFor = id; lab.textContent = f.l;
+  var el;
+  if (f.t === 'area') { el = document.createElement('textarea'); el.rows = 4; }
+  else if (f.t === 'sel') {
+    el = document.createElement('select');
+    for (var o in f.o) { var op = document.createElement('option'); op.value = o; op.textContent = f.o[o]; el.appendChild(op); }
+  } else { el = document.createElement('input'); el.type = f.t === 'color' ? 'color' : f.t === 'chk' ? 'checkbox' : 'text'; }
+  el.id = id;
+  el.addEventListener(f.t === 'sel' || f.t === 'chk' ? 'change' : 'input', function () {
+    var v = f.t === 'chk' ? el.checked : el.value;
+    var c = clean(v, f);
+    if (c !== null) { S[f.k] = c; apply(); save(); }
+  });
+  if (f.t === 'chk') { row.appendChild(el); row.appendChild(lab); } else { row.appendChild(lab); row.appendChild(el); }
+  fieldsEl.appendChild(row);
+});
+function syncFields() {
+  FIELDS.forEach(function (f) {
+    var el = $('f-' + f.k);
+    if (f.t === 'chk') el.checked = !!S[f.k]; else el.value = S[f.k];
+  });
+}
+var cu = $('cu'), cuBtn = $('cuBtn');
+cuBtn.addEventListener('click', function () {
+  cu.hidden = !cu.hidden;
+  cuBtn.setAttribute('aria-expanded', String(!cu.hidden));
+  cuBtn.textContent = cu.hidden ? 'Customize' : 'Close';
+});
+$('cpBtn').addEventListener('click', function () {
+  var io = $('io'); io.select();
+  var done = function (ok) { $('ioMsg').textContent = ok ? 'Copied.' : 'Select the text above and copy it yourself.'; };
+  try { navigator.clipboard.writeText(io.value).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+});
+$('ldBtn').addEventListener('click', function () {
+  try { merge(JSON.parse($('io').value)); syncFields(); apply(); save(); $('ioMsg').textContent = 'Loaded.'; }
+  catch (e) { $('ioMsg').textContent = 'That text is not valid settings.'; }
+});
+$('rsBtn').addEventListener('click', function () {
+  for (var q in DEFAULTS) S[q] = DEFAULTS[q];
+  syncFields(); apply(); save(); $('ioMsg').textContent = 'Reset to the starting look.';
+});
+
+/* Gallery */
+var grid = $('grid');
+GALLERY.forEach(function (g) {
+  var a = document.createElement('div'); a.className = 'pic';
+  var f = document.createElement('div'); f.className = 'fr'; f.textContent = 'your art here';
+  var h = document.createElement('h3'); h.textContent = g.title;
+  var p = document.createElement('p'); p.textContent = g.note;
+  a.appendChild(f); a.appendChild(h); a.appendChild(p); grid.appendChild(a);
+});
+var pick = $('pick');
+$('pickLabel').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick.click(); } });
+pick.addEventListener('change', function () {
+  Array.prototype.forEach.call(pick.files, function (file) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var a = document.createElement('div'); a.className = 'pic';
+      var f = document.createElement('div'); f.className = 'fr';
+      var im = document.createElement('img'); im.src = rd.result; im.alt = 'Drawing: ' + file.name; f.appendChild(im);
+      var h = document.createElement('h3'); h.textContent = file.name.replace(/\.[^.]+$/, '');
+      var p = document.createElement('p'); p.textContent = 'added just now';
+      a.appendChild(f); a.appendChild(h); a.appendChild(p);
+      grid.insertBefore(a, grid.firstChild);
+    };
+    rd.readAsDataURL(file);
+  });
+  pick.value = '';
+});
+
+/* Practice checklist */
+var CK = 'sketchbook-checks-v1', saved = {};
+try { saved = JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) {}
+var stepsEl = $('steps');
+PLAN.forEach(function (w, wi) {
+  var d = document.createElement('div'); d.className = 'wk';
+  var h = '<h3>' + w.t + ': ' + w.s + '</h3>';
+  w.i.forEach(function (txt, ii) {
+    var id = 'c' + wi + '_' + ii;
+    h += '<label for="' + id + '"><input type="checkbox" id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + txt + '</span></label>';
+  });
+  d.innerHTML = h; stepsEl.appendChild(d);
+});
+function upd() {
+  var bx = stepsEl.querySelectorAll('input'), n = 0, s = {};
+  bx.forEach(function (b) { if (b.checked) { n++; s[b.id] = 1; } });
+  $('count').textContent = n + ' of ' + bx.length + ' done';
+  $('fill').style.width = (n / bx.length * 100) + '%';
+  try { localStorage.setItem(CK, JSON.stringify(s)); } catch (e) {}
+}
+stepsEl.addEventListener('change', upd); upd();
+
+/* Guestbook (saved on this device only) */
+var GK = 'sketchbook-guestbook-v1', gb = [];
+try { gb = JSON.parse(localStorage.getItem(GK) || '[]'); } catch (e) {}
+function drawGb() {
+  var box = $('gbList'); box.textContent = '';
+  if (!gb.length) { var e = document.createElement('div'); e.className = 'entry'; e.textContent = 'No entries yet. Be the first to sign!'; box.appendChild(e); return; }
+  gb.forEach(function (g) {
+    var e = document.createElement('div'); e.className = 'entry';
+    var b = document.createElement('b'); b.textContent = g.n;
+    var s = document.createElement('small'); s.textContent = ' on ' + g.d;
+    var m = document.createElement('div'); m.textContent = g.m;
+    e.appendChild(b); e.appendChild(s); e.appendChild(m); box.appendChild(e);
+  });
+}
+$('gbForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var n = $('gbName').value.trim(), m = $('gbMsg').value.trim();
+  if (!n || !m) return;
+  gb.unshift({n: n.slice(0, 30), m: m.slice(0, 300), d: new Date().toLocaleDateString()});
+  try { localStorage.setItem(GK, JSON.stringify(gb.slice(0, 50))); } catch (e) {}
+  $('gbName').value = ''; $('gbMsg').value = ''; drawGb();
+});
+drawGb();
+
+/* Visit counter (counts visits from this device) */
+var visits = 1;
+try { visits = (parseInt(localStorage.getItem('sketchbook-visits'), 10) || 0) + 1; localStorage.setItem('sketchbook-visits', String(visits)); } catch (e) {}
+String(visits).padStart(5, '0').split('').forEach(function (c) {
+  var b = document.createElement('b'); b.textContent = c; $('digits').appendChild(b);
+});
+
+/* ===== Amp Lab: sound visualizer and pedal for guitar and bass ===== */
+(function () {
+  var ac = null, N = {}, stream = null, liveSrc = null, mediaSrc = null;
+  var running = false, raf = 0, demoTimer = 0, step = 0, frame = 0, accent = '#ff4fa3';
+  var cv = $('cv'), g = cv.getContext('2d');
+  var SLIDERS = ['gain', 'drive', 'tone', 'mix', 'vol'];
+  /* Demo riff notes in Hz. Edit these to change the demo. */
+  var RIFF = {
+    guitar: [82.41, 82.41, 98, 82.41, 110, 82.41, 123.47, 98],
+    bass: [41.2, 41.2, 49, 41.2, 55, 41.2, 61.74, 49]
+  };
+  /* Starting knob settings for each instrument. */
+  var PRESETS = {
+    guitar: {gain: 100, drive: 60, tone: 60, mix: 100, vol: 50, dtype: 'overdrive'},
+    bass: {gain: 100, drive: 45, tone: 45, mix: 55, vol: 50, dtype: 'overdrive'}
+  };
+
+  function inst() { return document.querySelector('input[name="inst"]:checked').value; }
+  function msg(t) { $('ampMsg').textContent = t || ''; }
+  function showVals() {
+    $('gainO').textContent = $('gain').value + '%';
+    ['drive', 'tone', 'mix', 'vol'].forEach(function (k) { $(k + 'O').textContent = $(k).value; });
+  }
+  function explain(e) {
+    var n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'The browser blocked audio input here. Live input works when you open your own copy of this page. The demo riff and audio files work anywhere.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No audio input found. Plug in your interface and try again.';
+    return (e && e.message) || 'Something went wrong. Try again.';
+  }
+
+  /* The pedal: a curve that squashes loud peaks. */
+  function curve(type, drive) {
+    var n = 2048, c = new Float32Array(n), k = 1 + drive / 100 * 40, i, x;
+    for (i = 0; i < n; i++) {
+      x = i * 2 / (n - 1) - 1;
+      if (type === 'distortion') c[i] = Math.max(-1, Math.min(1, x * k * 0.6));
+      else if (type === 'fuzz') c[i] = x >= 0 ? Math.tanh(x * k * 1.6) : Math.tanh(x * k * 0.7) * 0.8;
+      else c[i] = Math.tanh(x * k * 0.5);
+    }
+    return c;
+  }
+
+  function build() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ac = new AC({latencyHint: 'interactive'});
+    N.inGain = ac.createGain();
+    N.inGain.channelCount = 1; N.inGain.channelCountMode = 'explicit';
+    N.dryA = ac.createAnalyser(); N.wetA = ac.createAnalyser();
+    N.dryA.fftSize = 4096; N.wetA.fftSize = 4096;
+    N.dryA.smoothingTimeConstant = 0.75; N.wetA.smoothingTimeConstant = 0.75;
+    N.preHP = ac.createBiquadFilter(); N.preHP.type = 'highpass';
+    N.shaper = ac.createWaveShaper(); N.shaper.oversample = '4x';
+    N.postHP = ac.createBiquadFilter(); N.postHP.type = 'highpass'; N.postHP.frequency.value = 30;
+    N.tone = ac.createBiquadFilter(); N.tone.type = 'lowpass'; N.tone.Q.value = 0.7;
+    N.wet = ac.createGain(); N.dry = ac.createGain(); N.sum = ac.createGain();
+    N.comp = ac.createDynamicsCompressor();
+    N.comp.threshold.value = -12; N.comp.knee.value = 6; N.comp.ratio.value = 12;
+    N.comp.attack.value = 0.003; N.comp.release.value = 0.12;
+    N.master = ac.createGain(); N.mon = ac.createGain();
+    N.tbuf = new Float32Array(4096); N.fbuf = new Uint8Array(2048);
+    N.inGain.connect(N.dryA);
+    N.inGain.connect(N.dry); N.dry.connect(N.sum);
+    N.inGain.connect(N.preHP); N.preHP.connect(N.shaper); N.shaper.connect(N.postHP);
+    N.postHP.connect(N.tone); N.tone.connect(N.wet); N.wet.connect(N.sum);
+    N.sum.connect(N.comp); N.comp.connect(N.master);
+    N.master.connect(N.wetA); N.master.connect(N.mon); N.mon.connect(ac.destination);
+    setParams();
+  }
+
+  function setParams() {
+    if (!ac) return;
+    var t = ac.currentTime, mix = $('byp').checked ? 0 : +$('mix').value / 100;
+    N.inGain.gain.setTargetAtTime(+$('gain').value / 100, t, 0.02);
+    /* On bass the distorted layer skips the lowest notes, so the clean layer keeps the low end. */
+    N.preHP.frequency.value = inst() === 'bass' ? 110 : 20;
+    N.shaper.curve = curve($('dtype').value, +$('drive').value);
+    N.tone.frequency.setTargetAtTime(800 * Math.pow(9000 / 800, +$('tone').value / 100), t, 0.02);
+    N.wet.gain.setTargetAtTime(mix, t, 0.02);
+    N.dry.gain.setTargetAtTime(1 - mix, t, 0.02);
+    N.master.gain.setTargetAtTime(+$('vol').value / 100 * 0.8, t, 0.02);
+    N.mon.gain.setTargetAtTime($('mon').checked ? 1 : 0, t, 0.02);
+  }
+
+  /* Demo riff: a plucked synth note every 330 ms. */
+  function pluck() {
+    var bass = inst() === 'bass', f = RIFF[bass ? 'bass' : 'guitar'][step++ % 8], t = ac.currentTime;
+    var o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter(), env = ac.createGain();
+    o1.type = 'sawtooth'; o1.frequency.value = f;
+    o2.type = bass ? 'triangle' : 'sawtooth'; o2.frequency.value = bass ? f * 2 : f * 1.498;
+    lp.type = 'lowpass'; lp.frequency.value = bass ? 900 : 2200;
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(0.35, t + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o1.connect(lp); o2.connect(lp); lp.connect(env); env.connect(N.inGain);
+    o1.start(t); o2.start(t); o1.stop(t + 0.4); o2.stop(t + 0.4);
+  }
+  function startDemo() { step = 0; pluck(); demoTimer = setInterval(pluck, 330); }
+
+  function fillDevices(list) {
+    var sel = $('dev'), cur = '';
+    try { cur = stream.getAudioTracks()[0].getSettings().deviceId || ''; } catch (e) {}
+    sel.textContent = '';
+    list.filter(function (d) { return d.kind === 'audioinput'; }).forEach(function (d, i) {
+      var o = document.createElement('option');
+      o.value = d.deviceId; o.textContent = d.label || ('Input ' + (i + 1));
+      if (d.deviceId === cur) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+  function startLive() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return Promise.reject({name: 'SecurityError'});
+    }
+    var c = {audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}};
+    if ($('dev').value) c.audio.deviceId = {exact: $('dev').value};
+    return navigator.mediaDevices.getUserMedia(c).then(function (s) {
+      stream = s;
+      liveSrc = ac.createMediaStreamSource(s);
+      liveSrc.connect(N.inGain);
+      return navigator.mediaDevices.enumerateDevices().then(fillDevices);
+    });
+  }
+  function startFile() {
+    var a = $('aud');
+    if (!a.getAttribute('src')) return Promise.reject(new Error('Choose an audio file first.'));
+    if (!mediaSrc) mediaSrc = ac.createMediaElementSource(a);
+    mediaSrc.connect(N.inGain);
+    return a.play();
+  }
+  function stopSources() {
+    clearInterval(demoTimer); demoTimer = 0;
+    if (liveSrc) { try { liveSrc.disconnect(); } catch (e) {} liveSrc = null; }
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    if (mediaSrc) { try { mediaSrc.disconnect(); } catch (e) {} }
+    $('aud').pause();
+  }
+
+  function start() {
+    msg('');
+    try { if (!ac) build(); } catch (e) { msg('This browser cannot do live audio. Try Chrome or Edge.'); return; }
+    var s = $('src').value;
+    (ac.state === 'suspended' ? ac.resume() : Promise.resolve()).then(function () {
+      if (s === 'live') return startLive();
+      if (s === 'file') return startFile();
+      startDemo();
+    }).then(function () {
+      running = true; $('go').textContent = 'Stop'; cancelAnimationFrame(raf); loop();
+    }).catch(function (e) { stopSources(); msg(explain(e)); });
+  }
+  function stop() {
+    stopSources(); running = false; cancelAnimationFrame(raf);
+    $('go').textContent = 'Start'; idle();
+  }
+
+  /* Drawing */
+  function fit() {
+    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return d;
+  }
+  function glow(d, width) {
+    g.lineWidth = width * d; g.strokeStyle = accent; g.lineJoin = 'round';
+    g.shadowColor = accent; g.shadowBlur = 12 * d;
+  }
+  function idle() {
+    var d = fit(), w = cv.width, h = cv.height;
+    g.shadowBlur = 0;
+    g.fillStyle = '#0b0a1a'; g.fillRect(0, 0, w, h);
+    g.globalAlpha = 0.6; glow(d, 2);
+    g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    g.globalAlpha = 1; g.shadowBlur = 0;
+    g.fillStyle = '#ffffff'; g.font = (14 * d) + 'px Verdana, sans-serif'; g.textAlign = 'center';
+    g.fillText('Press Start to see your sound', w / 2, h / 2 - 16 * d);
+    $('peak').classList.remove('on'); $('lvl').style.width = '0';
+  }
+  function loop() { raf = requestAnimationFrame(loop); draw(); }
+  function draw() {
+    var d = fit(), w = cv.width, h = cv.height, i, x, y, s = 0;
+    var a = $('vsrc').value === 'dry' ? N.dryA : N.wetA, t = N.tbuf, mode = $('viz').value;
+    if (!(frame++ % 60)) accent = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '').trim() || accent;
+    a.getFloatTimeDomainData(t);
+    var pk = 0, sum = 0;
+    for (i = 0; i < t.length; i++) { var v = Math.abs(t[i]); if (v > pk) pk = v; sum += t[i] * t[i]; }
+    var rms = Math.sqrt(sum / t.length);
+    $('peak').classList.toggle('on', pk > 0.98);
+    $('lvl').style.width = Math.min(100, rms * 350) + '%';
+    g.shadowBlur = 0; g.fillStyle = '#0b0a1a'; g.fillRect(0, 0, w, h);
+    g.globalAlpha = 0.25; g.strokeStyle = '#ffffff'; g.lineWidth = d;
+    g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); g.globalAlpha = 1;
+    for (i = 0; i < 2048; i++) { if (t[i] < 0 && t[i + 1] >= 0) { s = i; break; } }
+
+    if (mode === 'bars') {
+      var f = N.fbuf, n = 40, bass = inst() === 'bass', fmin = bass ? 30 : 70, fmax = bass ? 1500 : 5000;
+      var binHz = ac.sampleRate / a.fftSize, bw = w / n, grad = g.createLinearGradient(0, h, 0, 0);
+      a.getByteFrequencyData(f);
+      grad.addColorStop(0, accent); grad.addColorStop(1, '#7ee7ff');
+      g.fillStyle = grad; g.shadowColor = accent; g.shadowBlur = 8 * d;
+      for (i = 0; i < n; i++) {
+        var b0 = Math.floor(fmin * Math.pow(fmax / fmin, i / n) / binHz);
+        var b1 = Math.max(b0, Math.ceil(fmin * Math.pow(fmax / fmin, (i + 1) / n) / binHz)), m = 0, j;
+        for (j = b0; j <= b1 && j < f.length; j++) if (f[j] > m) m = f[j];
+        var bh = Math.pow(m / 255, 1.3) * h * 0.95;
+        g.fillRect(i * bw + bw * 0.15, h - bh, bw * 0.7, bh);
+      }
+    } else if (mode === 'rings') {
+      var cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.24, boost = 1 + Math.min(rms * 3, 0.6), k;
+      for (k = 0; k < 3; k++) {
+        g.globalAlpha = 0.35 - k * 0.1; glow(d, 2);
+        g.beginPath(); g.arc(cx, cy, base * boost * (1 + k * 0.35), 0, Math.PI * 2); g.stroke();
+      }
+      g.globalAlpha = 1; glow(d, 3);
+      g.beginPath();
+      for (i = 0; i <= 360; i++) {
+        var ang = i / 360 * Math.PI * 2, r = base * boost + t[s + Math.floor(i / 360 * 1023)] * base * 1.1;
+        x = cx + Math.cos(ang) * r; y = cy + Math.sin(ang) * r;
+        if (i) g.lineTo(x, y); else g.moveTo(x, y);
+      }
+      g.stroke();
+    } else {
+      glow(d, 3);
+      g.beginPath();
+      for (i = 0; i < 1024; i++) {
+        x = i / 1023 * w; y = h / 2 - t[s + i] * h * 0.45;
+        if (i) g.lineTo(x, y); else g.moveTo(x, y);
+      }
+      g.stroke();
+    }
+    g.shadowBlur = 0;
+  }
+
+  /* Controls */
+  function applyPreset(k) {
+    var p = PRESETS[k];
+    SLIDERS.forEach(function (id) { $(id).value = p[id]; });
+    $('dtype').value = p.dtype; showVals(); setParams();
+  }
+  function rows() {
+    var s = $('src').value;
+    $('devRow').hidden = s !== 'live'; $('fileRow').hidden = s !== 'file';
+  }
+  function onCtl() {
+    showVals(); setParams();
+    if (this.id === 'mon' && this.checked && $('src').value === 'live') msg('Wear headphones with live input, or the speakers can squeal.');
+  }
+  SLIDERS.concat(['dtype', 'byp', 'mon']).forEach(function (id) {
+    $(id).addEventListener('input', onCtl); $(id).addEventListener('change', onCtl);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="inst"]'), function (r) {
+    r.addEventListener('change', function () { applyPreset(inst()); });
+  });
+  $('src').addEventListener('change', function () {
+    if (running) stop();
+    $('mon').checked = $('src').value !== 'live';
+    rows(); setParams(); msg('');
+  });
+  $('dev').addEventListener('change', function () {
+    if (running && $('src').value === 'live') {
+      stopSources();
+      startLive().catch(function (e) { stop(); msg(explain(e)); });
+    }
+  });
+  $('af').addEventListener('change', function () {
+    var f = this.files[0], a = $('aud');
+    if (!f) return;
+    if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+    a.dataset.url = URL.createObjectURL(f); a.src = a.dataset.url;
+    if (running && $('src').value === 'file') a.play();
+    msg('Loaded ' + f.name + '. Press Start.');
+  });
+  $('go').addEventListener('click', function () { if (running) stop(); else start(); });
+  $('fs').addEventListener('click', function () {
+    var st = $('stage'), blocked = function () { msg('Fullscreen is blocked here. It works on your own copy of the page.'); };
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else { var p = st.requestFullscreen && st.requestFullscreen(); if (p && p.catch) p.catch(blocked); else if (!p) blocked(); }
+    } catch (e) { blocked(); }
+  });
+  window.addEventListener('resize', function () { if (!running) idle(); });
+
+  showVals(); rows(); idle();
+})();
+
+syncFields();
+apply();
+</script>
+</body>
+</html>
