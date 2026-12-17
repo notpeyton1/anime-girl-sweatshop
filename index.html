@@ -247,7 +247,7 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
             <div><label for="credit">Who made the picture? (shown under it)</label><input type="text" id="credit" maxlength="30" value="me"></div>
           </div>
           <label class="chk"><input type="checkbox" id="cut" checked> Cut out the white paper background</label>
-          <p class="small">Pip and Bea were made with AI. For your own pictures, use art you made or have permission to use, and put who made it in the credit box. Pictures you add here stay until you close the page. To keep them for good, put the image files in an <b>images</b> folder in your GitHub repo and list them in the CHARACTERS list in the code.</p>
+          <p class="small">Add pictures of anime girls you drew or have permission to use, and put who made them in the credit box. Pictures you add here stay until you close the page. To keep them for good, put the image files in an <b>images</b> folder in your GitHub repo and list them in the CHARACTERS list in the code.</p>
         </div>
 
         <div class="ctl">
@@ -953,13 +953,9 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   }
 
   /* ---------- Stage tab: characters ---------- */
-  var ROSTER = [{id: 'pip', name: 'Pip (made with AI)', built: 'pip'}, {id: 'bea', name: 'Bea (made with AI)', built: 'bea'}], uid = 0;
+  var ROSTER = [], uid = 0;
   var SA = {e: 0, prev: 0, hit: 0, ph: 0, x: 0}, SB = {e: 0, prev: 0, hit: 0, ph: 2.1, x: 0}, PART = [];
   var BG = {neon: ['#120a2b', '#2a1056'], sunset: ['#26103a', '#7a2a55'], midnight: ['#04060e', '#0d2a4a']};
-  var PAL = {
-    pip: {hair: '#b48cff', hair2: '#8f63e8', skin: '#ffe0cf', eye: '#4a8cff', top: '#ffffff', skirt: '#ff5fa2', shoe: '#3a2a5a', inst: '#2ad4b8', neck: '#7a4b2a', ink: '#2a1b3d', style: 'twin', bass: false, clip: '#ffd54a'},
-    bea: {hair: '#2b3a67', hair2: '#1f2a4d', skin: '#f7d3c1', eye: '#ff6b6b', top: '#2d3558', skirt: '#ffb703', shoe: '#14121f', inst: '#ff4d6d', neck: '#5b3a22', ink: '#14102a', style: 'bob', bass: true, clip: '#7ee7ff'}
-  };
   function byId(id) { for (var i = 0; i < ROSTER.length; i++) if (ROSTER[i].id === id) return ROSTER[i]; return null; }
   function fillSlots() {
     ['slotA', 'slotB'].forEach(function (sid) {
@@ -969,7 +965,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
         var o = document.createElement('option'); o.value = it.id; o.textContent = it.name; sel.appendChild(o);
       });
       if (keep && (keep === 'none' || byId(keep))) sel.value = keep;
-      else sel.value = sid === 'slotA' ? 'pip' : 'bea';
+      else sel.value = 'none';
     });
   }
   function addItem(name, img) {
@@ -1007,82 +1003,6 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
       if (i) c.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad); else c.moveTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
     }
     c.closePath();
-  }
-
-  /* Built-in original characters, drawn with shapes. S holds the sound energy, t is time in seconds. */
-  function girl(c, x, y, H, S, t, P) {
-    var u = H / 255, e = S.e;
-    var dy = -(Math.abs(Math.sin(t * 5 + S.ph)) * e * 14 + Math.sin(t * 2 + S.ph) * 1.5) * u;
-    var rot = Math.sin(t * 3 + S.ph) * (0.02 + e * 0.07), sq = 1 + S.hit * 0.07;
-    function ell(cx, cy, rx, ry, fill, r) {
-      c.beginPath(); c.ellipse(cx * u, cy * u, Math.max(0.1, rx * u), Math.max(0.1, ry * u), r || 0, 0, 7);
-      c.fillStyle = fill; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
-    }
-    function rr(x0, y0, w, h, r, fill) {
-      c.beginPath();
-      if (c.roundRect) c.roundRect(x0 * u, y0 * u, w * u, h * u, r * u); else c.rect(x0 * u, y0 * u, w * u, h * u);
-      c.fillStyle = fill; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
-    }
-    function limb(x1, y1, x2, y2) {
-      c.lineCap = 'round'; c.strokeStyle = P.ink; c.lineWidth = 11 * u;
-      c.beginPath(); c.moveTo(x1 * u, y1 * u); c.lineTo(x2 * u, y2 * u); c.stroke();
-      c.strokeStyle = P.skin; c.lineWidth = 7.5 * u; c.stroke();
-    }
-    c.save(); c.translate(x, y + dy); c.rotate(rot); c.scale(1 / sq, sq); c.lineJoin = 'round';
-    var sw = Math.sin(t * 3 + S.ph + 1) * (0.1 + e * 0.35);
-    /* back hair */
-    if (P.style === 'twin') {
-      [-1, 1].forEach(function (s) {
-        c.save(); c.translate(s * 32 * u, -208 * u); c.rotate(s * 0.22 + sw); ell(0, 44, 15, 50, P.hair2); c.restore();
-      });
-    } else { ell(sw * 6, -190, 44, 46, P.hair2); }
-    /* legs and shoes */
-    rr(-20, -72, 13, 70, 6, P.skin); rr(7, -72, 13, 70, 6, P.skin);
-    ell(-13, -3, 12, 6, P.shoe); ell(13, -3, 12, 6, P.shoe);
-    /* skirt and top */
-    var sk = Math.sin(t * 3 + S.ph) * (2 + e * 5);
-    c.beginPath(); c.moveTo(-26 * u, -112 * u); c.lineTo(26 * u, -112 * u); c.lineTo((40 + sk) * u, -66 * u); c.lineTo((-40 + sk) * u, -66 * u); c.closePath();
-    c.fillStyle = P.skirt; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
-    rr(-22, -152, 44, 44, 10, P.top);
-    ell(0, -150, 6, 4, P.clip);
-    /* instrument */
-    var nl = P.bass ? 118 : 92, th = 0.45;
-    c.save(); c.translate(16 * u, -106 * u); c.rotate(th);
-    rr(-nl - 6, -4.5, nl, 9, 3, P.neck);
-    rr(-nl - 20, -7, 16, 14, 4, P.inst);
-    ell(0, 0, 27, 21, P.inst);
-    ell(2, 0, 8, 8, '#1a1428');
-    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = u; c.beginPath(); c.moveTo((-nl - 8) * u, 0); c.lineTo(10 * u, 0); c.stroke();
-    c.restore();
-    /* arms and hands */
-    var fx = 16 - nl * 0.55 * Math.cos(th), fy = -106 - nl * 0.55 * Math.sin(th);
-    var hx = 20, hy = -104 + Math.sin(t * 16 + S.ph) * e * 7;
-    limb(-16, -146, fx, fy); limb(16, -146, hx, hy);
-    ell(fx, fy, 5.5, 5.5, P.skin); ell(hx, hy, 5.5, 5.5, P.skin);
-    /* head */
-    ell(0, -196, 35, 33, P.skin);
-    ell(-34, -186, 6, 20, P.hair); ell(34, -186, 6, 20, P.hair);
-    var bl = (t % 3.8) < 0.12 ? 0.12 : 1;
-    [-1, 1].forEach(function (s) {
-      var ex = s * 14, ey = -194, ry = 11 * bl;
-      ell(ex, ey, 8.5, ry, '#ffffff');
-      ell(ex, ey + 1, 6.5, ry * 0.92, P.eye);
-      ell(ex, ey + 1.5, 3.2, ry * 0.55, '#15101f');
-      c.fillStyle = '#ffffff'; c.beginPath(); c.arc((ex - 2.2) * u, (ey - 3.5 * bl) * u, 2.2 * u, 0, 7); c.fill();
-      c.strokeStyle = P.ink; c.lineWidth = 2.5 * u; c.beginPath();
-      c.moveTo((ex - 10) * u, (ey - ry + 2) * u); c.quadraticCurveTo(ex * u, (ey - ry - 5) * u, (ex + 10) * u, (ey - ry + 2) * u); c.stroke();
-    });
-    c.fillStyle = 'rgba(255,110,140,0.4)';
-    [-1, 1].forEach(function (s) { c.beginPath(); c.ellipse(s * 23 * u, -183 * u, 6 * u, 3.5 * u, 0, 0, 7); c.fill(); });
-    var mo = Math.min(1, e * 1.5);
-    if (mo < 0.12) { c.strokeStyle = P.ink; c.lineWidth = 2 * u; c.beginPath(); c.arc(0, -183 * u, 5 * u, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
-    else ell(0, -180, 4 + mo * 2.5, 2 + mo * 6, '#8a2a3a');
-    /* bangs and hair clip */
-    c.beginPath(); c.moveTo(-37 * u, -198 * u); c.quadraticCurveTo(-36 * u, -240 * u, 0, -241 * u); c.quadraticCurveTo(36 * u, -240 * u, 37 * u, -198 * u);
-    c.lineTo(27 * u, -210 * u); c.lineTo(17 * u, -194 * u); c.lineTo(6 * u, -212 * u); c.lineTo(-6 * u, -196 * u); c.lineTo(-17 * u, -212 * u); c.lineTo(-27 * u, -196 * u); c.closePath();
-    c.fillStyle = P.hair; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
-    star(c, 24 * u, -226 * u, 8 * u, 5, 0.5); c.fillStyle = P.clip; c.fill(); c.stroke();
-    c.restore();
   }
 
   /* Your own pictures get these dance moves. */
@@ -1144,14 +1064,13 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     /* characters */
     var ch = H * 0.78, base = H * 0.93;
     act.forEach(function (o) {
-      if (o.it.built) girl(sx, o.S.x, base, ch, o.S, t, PAL[o.it.built]);
-      else sprite(o.it, o.S.x, base, ch, W * (act.length === 2 ? 0.4 : 0.6), o.S, t, $('anim').value);
+      sprite(o.it, o.S.x, base, ch, W * (act.length === 2 ? 0.4 : 0.6), o.S, t, $('anim').value);
       sx.fillStyle = 'rgba(255,255,255,0.85)'; sx.font = (10 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
       sx.fillText(o.label + ': ' + o.it.name + (o.it.credit ? ' (by ' + o.it.credit + ')' : ''), o.S.x, H * 0.985);
     });
     if (!act.length) {
       sx.fillStyle = '#fff'; sx.font = (14 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
-      sx.fillText('Pick a character for the stage', W / 2, H / 2);
+      sx.fillText('Add your anime girl below to put her on stage', W / 2, H / 2);
     }
     /* sparkles on hits */
     PART = PART.filter(function (p) { return p.life > 0; });
