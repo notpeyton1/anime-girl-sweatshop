@@ -244,9 +244,10 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
               <select id="sbg"><option value="neon">Neon night</option><option value="sunset">Sunset</option><option value="midnight">Midnight blue</option></select></div>
             <div><label for="sens">Reaction strength <output id="sensO"></output></label><input type="range" id="sens" min="50" max="300" value="120"></div>
             <div><label for="cf">Add your own anime girl</label><input type="file" id="cf" accept="image/*" multiple></div>
+            <div><label for="credit">Who made the picture? (shown under it)</label><input type="text" id="credit" maxlength="30" value="me"></div>
           </div>
           <label class="chk"><input type="checkbox" id="cut" checked> Cut out the white paper background</label>
-          <p class="small">Use your own drawings. Pictures you add here stay until you close the page. To keep them for good, put the image files in an <b>images</b> folder in your GitHub repo and list them in the CHARACTERS list in the code.</p>
+          <p class="small">Pip and Bea were made with AI. For your own pictures, use art you made or have permission to use, and put who made it in the credit box. Pictures you add here stay until you close the page. To keep them for good, put the image files in an <b>images</b> folder in your GitHub repo and list them in the CHARACTERS list in the code.</p>
         </div>
 
         <div class="ctl">
@@ -952,7 +953,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   }
 
   /* ---------- Stage tab: characters ---------- */
-  var ROSTER = [{id: 'pip', name: 'Pip (built-in)', built: 'pip'}, {id: 'bea', name: 'Bea (built-in)', built: 'bea'}], uid = 0;
+  var ROSTER = [{id: 'pip', name: 'Pip (made with AI)', built: 'pip'}, {id: 'bea', name: 'Bea (made with AI)', built: 'bea'}], uid = 0;
   var SA = {e: 0, prev: 0, hit: 0, ph: 0, x: 0}, SB = {e: 0, prev: 0, hit: 0, ph: 2.1, x: 0}, PART = [];
   var BG = {neon: ['#120a2b', '#2a1056'], sunset: ['#26103a', '#7a2a55'], midnight: ['#04060e', '#0d2a4a']};
   var PAL = {
@@ -975,7 +976,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, sc = Math.min(1, 600 / Math.max(iw, ih));
     var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw * sc)); c.height = Math.max(1, Math.round(ih * sc));
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    var it = {id: 'u' + (uid++), name: name, orig: c, cutCv: null};
+    var it = {id: 'u' + (uid++), name: name, orig: c, cutCv: null, credit: $('credit').value.trim().slice(0, 30)};
     ROSTER.push(it); fillSlots();
     return it;
   }
@@ -1145,8 +1146,8 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     act.forEach(function (o) {
       if (o.it.built) girl(sx, o.S.x, base, ch, o.S, t, PAL[o.it.built]);
       else sprite(o.it, o.S.x, base, ch, W * (act.length === 2 ? 0.4 : 0.6), o.S, t, $('anim').value);
-      sx.fillStyle = 'rgba(255,255,255,0.85)'; sx.font = (11 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
-      sx.fillText(o.label + ': ' + o.it.name.replace(' (built-in)', ''), o.S.x, H * 0.985);
+      sx.fillStyle = 'rgba(255,255,255,0.85)'; sx.font = (10 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
+      sx.fillText(o.label + ': ' + o.it.name + (o.it.credit ? ' (by ' + o.it.credit + ')' : ''), o.S.x, H * 0.985);
     });
     if (!act.length) {
       sx.fillStyle = '#fff'; sx.font = (14 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
