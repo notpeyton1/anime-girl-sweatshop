@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anime Girl Sweatshop</title>
+<title>Anime Girl Hour</title>
 <meta name="claude:search" content="A retro early-2000s style personal homepage for an anime artist, like a GeoCities or MySpace page. Has a tiled starry background, scrolling marquee, bevelled buttons, a gallery, a practice checklist, a guestbook and a visit counter. An Amp Lab plays a demo riff or live guitar and bass input, draws the sound as waves, bars or rings, and adds pedal-style distortion. A Customize panel changes colors, fonts, layout and text.">
 <style>
 /* Layout idea: tiled background, one framed page, left nav / main / right widgets, all colors come from variables set by the Customize panel. */
@@ -47,7 +47,7 @@ body[data-pattern="dots"]{background-image:radial-gradient(circle,var(--accent) 
 <div class="page">
   <div class="box" style="margin-bottom:0">
     <div class="banner">
-      <h1 id="siteName">Anime Girl Sweatshop</h1>
+      <h1 id="siteName">Anime Girl Hour</h1>
       <p id="tagline"></p>
     </div>
     <div class="marq" id="marq"><span id="marqText"></span></div>
@@ -305,7 +305,7 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
 <script>
 /* ===== EDIT ME: starting settings. The Customize button changes these live. ===== */
 var DEFAULTS = {
-  name: 'Anime Girl Sweatshop',
+  name: 'Anime Girl Hour',
   tagline: 'original anime girls, drawn by me while I learn',
   marquee: 'RIP No Judgement Zone, Work In Progress',
   about: 'Hi! I am a law student who draws to unwind.\nI am teaching myself anime-style character art and this page tracks my progress.\nEdit this text in Customize to tell your own story.',
@@ -359,7 +359,7 @@ var FIELDS = [
   {k:'tip', l:'Tip jar link (https://...)', t:'text'}
 ];
 
-var KEY = 'sketchbook-settings-v3', OLDKEY = 'sketchbook-settings-v2';
+var KEY = 'sketchbook-settings-v4', V3KEY = 'sketchbook-settings-v3', OLDKEY = 'sketchbook-settings-v2';
 var S = {}, k;
 for (k in DEFAULTS) S[k] = DEFAULTS[k];
 function clean(v, f) {
@@ -377,9 +377,10 @@ try {
   var raw = localStorage.getItem(KEY);
   if (raw) merge(JSON.parse(raw));
   else {
-    /* carry over older saved settings, but use the new site name and scrolling text */
-    var old = localStorage.getItem(OLDKEY);
-    if (old) { var ob = JSON.parse(old); delete ob.name; delete ob.marquee; merge(ob); }
+    /* carry over older saved settings, but use the new site name (and the new scrolling text for the oldest ones) */
+    var v3 = localStorage.getItem(V3KEY), old = localStorage.getItem(OLDKEY), ob;
+    if (v3) { ob = JSON.parse(v3); delete ob.name; merge(ob); }
+    else if (old) { ob = JSON.parse(old); delete ob.name; delete ob.marquee; merge(ob); }
   }
 } catch (e) {}
 function $(id) { return document.getElementById(id); }
