@@ -18,7 +18,7 @@ body{margin:0;padding:16px;background-color:var(--bg);color:var(--text);font:14p
 a{color:var(--link);font-weight:bold}
 a:hover{background:var(--accent);color:#fff}
 img{max-width:100%}
-:focus-visible{outline:3px dashed #ffeb3b;outline-offset:2px}
+:focus-visible{outline:3px solid #1a0f3a;box-shadow:0 0 0 6px #ffeb3b;outline-offset:1px}
 h1,h2,h3{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body[data-pattern="stars"]{background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px}
@@ -41,7 +41,7 @@ body[data-pattern="dots"]{background-image:radial-gradient(circle,var(--accent) 
 .marq span{display:inline-block;padding-left:100%;animation:scrl 18s linear infinite}
 @keyframes scrl{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.marq{white-space:normal;text-align:center}.marq span{padding-left:0}}
-.construct{background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#222 12px 24px);color:#fff;text-align:center;font-weight:bold;padding:4px;margin-bottom:12px}
+.construct{background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#222 12px 24px);color:#fff;text-align:center;font-weight:bold;padding:4px;margin-bottom:12px;text-shadow:0 0 3px #000,0 0 3px #000,1px 1px 0 #000}
 .construct b{background:#222;padding:1px 10px}
 </style>
 <div class="page">
@@ -186,7 +186,7 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
 .tnbar{position:relative;width:min(420px,90%);height:16px;background:#222;border:2px inset #777}
 .tnbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#888}
 #tnNeedle{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:#fff}
-.lamp{display:inline-block;font:bold 11px var(--font);padding:1px 6px;border:2px inset #999;background:#4a1a22;color:#8a5a63}
+.lamp{display:inline-block;font:bold 11px var(--font);padding:1px 6px;border:2px inset #999;background:#4a1a22;color:#d9b0b8}
 .lamp.on{background:#ff1744;color:#fff}
 #ampMsg{min-height:1.4em;font-weight:bold;color:var(--link);margin:4px 0}
 #presetBtns .btn{padding:3px 10px;font-size:12px}
@@ -214,11 +214,11 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
         <div id="ampMsg" aria-live="polite"></div>
 
         <div class="tabs" role="tablist" aria-label="Display">
-          <button class="tab" type="button" role="tab" id="tabWaves" data-tab="waves" aria-selected="true">Waves</button>
-          <button class="tab" type="button" role="tab" id="tabStage" data-tab="stage" aria-selected="false">Stage</button>
-          <button class="tab" type="button" role="tab" id="tabTuner" data-tab="tuner" aria-selected="false">Tuner</button>
+          <button class="tab" type="button" role="tab" id="tabWaves" aria-controls="stage" data-tab="waves" aria-selected="true">Waves</button>
+          <button class="tab" type="button" role="tab" id="tabStage" aria-controls="stage" data-tab="stage" aria-selected="false">Stage</button>
+          <button class="tab" type="button" role="tab" id="tabTuner" aria-controls="stage" data-tab="tuner" aria-selected="false">Tuner</button>
         </div>
-        <div class="stage" id="stage">
+        <div class="stage" id="stage" role="tabpanel" aria-labelledby="tabWaves">
           <canvas id="cv" role="img" aria-label="Live sound visualizer"></canvas>
           <canvas id="sg" hidden role="img" aria-label="Anime girls playing on a stage that reacts to the sound"></canvas>
           <div id="tunerPane" hidden>
@@ -366,6 +366,8 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
 #cu hr{border:0;border-top:2px dotted var(--accent);margin:10px 0}
 #cu .btn{display:inline-block;margin:2px 4px 2px 0}
 #cu small{color:#555}
+@media (pointer:coarse){.nav a,.btn,.tab,#amplab select,#amplab input[type=text],#cu .btn{min-height:44px}#amplab input[type=range]{height:32px}.links a{display:inline-block;padding:10px 0}#steps label{padding:8px 0}#presetBtns .btn{min-height:40px}}
+@media (max-height:480px){.stage #sg,.stage canvas{height:60vh}}
 </style>
 <button id="cuBtn" type="button" aria-expanded="false" aria-controls="cu">Customize</button>
 <div id="cu" hidden role="dialog" aria-label="Customize this page">
@@ -443,7 +445,7 @@ var S = {}, k;
 for (k in DEFAULTS) S[k] = DEFAULTS[k];
 function clean(v, f) {
   if (f.t === 'color') return /^#[0-9a-f]{6}$/i.test(v) ? v : null;
-  if (f.t === 'sel') return (v in f.o) ? String(v) : null;
+  if (f.t === 'sel') return Object.prototype.hasOwnProperty.call(f.o, v) ? String(v) : null;
   if (f.t === 'chk') return v === true || v === false ? v : null;
   return typeof v === 'string' ? v.slice(0, 600) : null;
 }
@@ -520,6 +522,7 @@ cuBtn.addEventListener('click', function () {
   cuBtn.setAttribute('aria-expanded', String(!cu.hidden));
   cuBtn.textContent = cu.hidden ? 'Customize' : 'Close';
 });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cu.hidden) { cu.hidden = true; cuBtn.setAttribute('aria-expanded','false'); cuBtn.textContent='Customize'; cuBtn.focus(); } });
 $('cpBtn').addEventListener('click', function () {
   var io = $('io'); io.select();
   var done = function (ok) { $('ioMsg').textContent = ok ? 'Copied.' : 'Select the text above and copy it yourself.'; };
@@ -565,6 +568,7 @@ pick.addEventListener('change', function () {
 /* Practice checklist */
 var CK = 'sketchbook-checks-v1', saved = {};
 try { saved = JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) {}
+if (!saved || typeof saved !== 'object') saved = {};
 var stepsEl = $('steps');
 PLAN.forEach(function (w, wi) {
   var d = document.createElement('div'); d.className = 'wk';
@@ -587,6 +591,8 @@ stepsEl.addEventListener('change', upd); upd();
 /* Guestbook (saved on this device only) */
 var GK = 'sketchbook-guestbook-v1', gb = [];
 try { gb = JSON.parse(localStorage.getItem(GK) || '[]'); } catch (e) {}
+if (!Array.isArray(gb)) gb = [];
+gb = gb.filter(function (g) { return g && typeof g === 'object'; });
 function drawGb() {
   var box = $('gbList'); box.textContent = '';
   if (!gb.length) { var e = document.createElement('div'); e.className = 'entry'; e.textContent = 'No entries yet. Be the first to sign!'; box.appendChild(e); return; }
@@ -618,7 +624,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
 /* ===== Amp Lab: visualizer, pedal board, tuner and anime stage for guitar and bass ===== */
 (function () {
   var ac = null, N = {}, stream = null, liveSrc = null, mediaSrc = null;
-  var running = false, raf = 0, demoTimer = 0, step = 0, frame = 0, accent = '#ff4fa3', tab = 'waves';
+  var running = false, starting = false, gen = 0, raf = 0, demoTimer = 0, step = 0, frame = 0, accent = '#ff4fa3', tab = 'waves';
   var cv = $('cv'), g = cv.getContext('2d'), sg = $('sg'), sx = sg.getContext('2d');
   var ZERO = new Uint8Array(2048);
 
@@ -739,7 +745,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     N.inGain.gain.setTargetAtTime(+$('gain').value / 100, t, 0.02);
     /* On bass the distorted layer skips the lowest notes, so the clean layer keeps the low end. */
     N.preHP.frequency.value = bass ? 110 : 20;
-    N.shaper.curve = curve($('dtype').value, +$('drive').value);
+    var ck = $('dtype').value + '|' + $('drive').value; if (ck !== N.ck) { N.ck = ck; N.shaper.curve = curve($('dtype').value, +$('drive').value); }
     N.tone.frequency.setTargetAtTime(800 * Math.pow(9000 / 800, +$('tone').value / 100), t, 0.02);
     N.wet.gain.setTargetAtTime(mix, t, 0.02);
     N.dry.gain.setTargetAtTime(1 - mix, t, 0.02);
@@ -806,20 +812,25 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     $('aud').pause();
   }
   function start() {
+    if (starting) return;
     msg('');
     try { if (!ac) build(); } catch (e) { msg('This browser cannot do live audio. Try Chrome or Edge.'); return; }
+    starting = true; var my = ++gen;
     var s = $('src').value;
     (ac.state === 'suspended' ? ac.resume() : Promise.resolve()).then(function () {
       if (s === 'live') return startLive();
       if (s === 'file') return startFile();
       startDemo();
     }).then(function () {
-      running = true; $('go').textContent = 'Stop'; cancelAnimationFrame(raf); raf = 0; ensureLoop();
-    }).catch(function (e) { stopSources(); msg(explain(e)); });
+      starting = false;
+      if (my !== gen) { stopSources(); return; }
+      recent = []; misses = 0; running = true; $('go').textContent = 'Stop'; cancelAnimationFrame(raf); raf = 0; ensureLoop();
+    }).catch(function (e) { starting = false; if (my === gen) { stopSources(); msg(explain(e)); } });
   }
   function stop() {
+    gen++; starting = false;
     stopSources(); running = false; cancelAnimationFrame(raf); raf = 0;
-    $('go').textContent = 'Start';
+    $('go').textContent = 'Start'; recent = []; misses = 0;
     if (tab === 'waves') idle();
     if (tab === 'tuner') tunerIdle();
     $('peak').classList.remove('on'); $('lvl').style.width = '0';
@@ -953,7 +964,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   }
 
   /* ---------- Stage tab: characters ---------- */
-  var ROSTER = [], uid = 0;
+  var ROSTER = [], uid = 0, pending = 0;
   var SA = {e: 0, prev: 0, hit: 0, ph: 0, x: 0}, SB = {e: 0, prev: 0, hit: 0, ph: 2.1, x: 0}, PART = [];
   var BG = {neon: ['#120a2b', '#2a1056'], sunset: ['#26103a', '#7a2a55'], midnight: ['#04060e', '#0d2a4a']};
   function byId(id) { for (var i = 0; i < ROSTER.length; i++) if (ROSTER[i].id === id) return ROSTER[i]; return null; }
@@ -1125,7 +1136,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   }
 
   /* ---------- Presets ---------- */
-  function setAll(o) {
+  function setAll(o) { if (!o || typeof o !== 'object') return;
     SLIDERS.forEach(function (id) { if (id in o) $(id).value = o[id]; });
     if (o.dtype) $('dtype').value = o.dtype;
     if ('byp' in o) $('byp').checked = !!o.byp;
@@ -1142,8 +1153,8 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     for (k in n) o[k] = n[k];
     o.byp = false; setAll(o);
   }
-  var PK = 'amplab-presets-v1', mine = {};
-  try { mine = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) {}
+  var PK = 'amplab-presets-v1', mine = Object.create(null);
+  try { var pj = JSON.parse(localStorage.getItem(PK) || '{}'); if (pj && typeof pj === 'object') Object.assign(mine, pj); } catch (e) {}
   function drawMine(sel) {
     var s = $('myP'), k, any = false;
     s.textContent = '';
@@ -1159,7 +1170,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   });
   $('pSave').addEventListener('click', function () {
     var n = $('pName').value.trim().slice(0, 24);
-    if (!n) { msg('Type a name for your preset first.'); return; }
+    if (!n || n === '__proto__') { msg('Type a different name for your preset.'); return; }
     mine[n] = collect(); saveMine(); drawMine(n); msg('Saved ' + n + ' on this device.');
   });
   $('pLoad').addEventListener('click', function () {
@@ -1188,12 +1199,12 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   });
   function rows() { var s = $('src').value; $('devRow').hidden = s !== 'live'; $('fileRow').hidden = s !== 'file'; }
   $('src').addEventListener('change', function () {
-    if (running) stop();
+    if (running || starting) stop();
     $('mon').checked = $('src').value !== 'live';
     rows(); setParams(); msg('');
   });
   $('dev').addEventListener('change', function () {
-    if (running && $('src').value === 'live') { stopSources(); startLive().catch(function (e) { stop(); msg(explain(e)); }); }
+    if (running && $('src').value === 'live') { var my = ++gen; stopSources(); startLive().then(function () { if (my !== gen) stopSources(); }).catch(function (e) { if (my === gen) { stop(); msg(explain(e)); } }); }
   });
   $('af').addEventListener('change', function () {
     var f = this.files[0], a = $('aud');
@@ -1206,15 +1217,16 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   $('cf').addEventListener('change', function () {
     var files = Array.prototype.slice.call(this.files, 0, 8), k = 0;
     files.forEach(function (f) {
-      if (ROSTER.length >= 14) { msg('The stage roster is full.'); return; }
-      var url = URL.createObjectURL(f), im = new Image(), idx = k++;
+      if (ROSTER.length + pending >= 14) { msg('The stage roster is full.'); return; }
+      var url = URL.createObjectURL(f), im = new Image(), idx = k++; pending++;
       im.onload = function () {
+        pending--;
         var it = addItem(f.name.replace(/\.[^.]+$/, '').slice(0, 24), im);
         URL.revokeObjectURL(url);
         if (idx === 0) $('slotA').value = it.id; else if (idx === 1) $('slotB').value = it.id;
         msg('Added ' + it.name + ' to the stage.');
       };
-      im.onerror = function () { URL.revokeObjectURL(url); msg('Could not read ' + f.name + '. Try a PNG or JPG.'); };
+      im.onerror = function () { pending--; URL.revokeObjectURL(url); msg('Could not read ' + f.name + '. Try a PNG or JPG.'); };
       im.src = url;
     });
     this.value = '';
