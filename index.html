@@ -157,34 +157,49 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
       </div></section>
 
 <style>
+#amplab [hidden]{display:none!important}
 #amplab label{display:block;font-weight:bold;font-size:12px;margin-bottom:2px}
-#amplab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;margin:10px 0}
-#amplab select{width:100%;padding:4px;font:13px var(--font);border:2px inset #999;background:#fff;color:#222}
+#amplab .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;margin:8px 0}
+#amplab select,#amplab input[type=text]{width:100%;padding:4px;font:13px var(--font);border:2px inset #999;background:#fff;color:#222}
 #amplab input[type=range]{width:100%;accent-color:var(--accent)}
 #amplab input[type=file]{font:12px var(--font);width:100%}
-#amplab fieldset{margin:0;padding:4px 8px 6px;border:2px dotted var(--accent)}
-#amplab fieldset label{display:inline-block;margin-right:12px;font-weight:normal;cursor:pointer}
+#amplab fieldset{margin:8px 0;padding:4px 8px 6px;border:2px dotted var(--accent)}
+#amplab legend{font-weight:bold;font-size:12px;padding:0 4px}
+#amplab fieldset label.r{display:inline-block;margin-right:12px;font-weight:normal;cursor:pointer}
 #amplab output{font-weight:normal;color:#6b5577}
 #amplab .btn{display:inline-block;margin:2px 6px 2px 0}
 #amplab .chk{display:flex;align-items:flex-start;gap:6px;font-weight:normal;cursor:pointer}
 #amplab .chk input{margin-top:2px;accent-color:var(--accent)}
-.stage{background:#0b0a1a;border:3px inset #999;margin:8px 0}
+#amplab .small{font-size:12px;margin:6px 0}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tab{font:bold 13px var(--font);padding:5px 14px;border:3px outset var(--accent);border-bottom:0;background:var(--page);color:var(--text);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+.stage{background:#0b0a1a;border:3px inset #999;margin:0 0 8px}
 .stage canvas{display:block;width:100%;height:230px}
+.stage #sg{height:320px}
+.stage canvas[hidden],#tunerPane[hidden]{display:none}
 .stage:fullscreen{border:0;margin:0}
-.stage:fullscreen canvas{height:100vh}
+.stage:fullscreen canvas,.stage:fullscreen #sg,.stage:fullscreen #tunerPane{height:100vh}
+#tunerPane{height:230px;display:grid;align-content:center;justify-items:center;gap:6px;color:#fff;text-align:center;padding:8px}
+#tnNote{font:normal 64px/1 Impact,'Arial Black',sans-serif;color:var(--accent);text-shadow:0 0 12px var(--accent)}
+#tnNote.ok{color:#39ff14;text-shadow:0 0 12px #39ff14}
+.tnbar{position:relative;width:min(420px,90%);height:16px;background:#222;border:2px inset #777}
+.tnbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#888}
+#tnNeedle{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:#fff}
 .lamp{display:inline-block;font:bold 11px var(--font);padding:1px 6px;border:2px inset #999;background:#4a1a22;color:#8a5a63}
 .lamp.on{background:#ff1744;color:#fff}
 #ampMsg{min-height:1.4em;font-weight:bold;color:var(--link);margin:4px 0}
+#presetBtns .btn{padding:3px 10px;font-size:12px}
 #amplab details{margin-top:8px;font-size:12px}
 #amplab details p{margin:6px 0}
 #amplab summary{cursor:pointer}
 </style>
       <section class="box" id="amplab"><h2>~*~ Amp Lab ~*~</h2><div class="in">
-        <p style="margin:0">Plug in a guitar or bass, watch the sound move, and add pedal-style distortion. No gear handy? The demo riff plays a built-in sound so you can try every control.</p>
+        <p style="margin:0">Plug in a guitar or bass, watch the sound move, tune up, shape it with a pedal board, and let anime girls play along on the Stage. No gear handy? The demo riff plays a built-in sound so you can try every control.</p>
         <div class="ctl">
           <fieldset><legend>Instrument</legend>
-            <label><input type="radio" name="inst" value="guitar" checked> Guitar</label>
-            <label><input type="radio" name="inst" value="bass"> Bass</label>
+            <label class="r"><input type="radio" name="inst" value="guitar" checked> Guitar</label>
+            <label class="r"><input type="radio" name="inst" value="bass"> Bass</label>
           </fieldset>
           <div><label for="src">Sound source</label>
             <select id="src"><option value="demo">Demo riff</option><option value="live">Live input (interface)</option><option value="file">Audio file</option></select></div>
@@ -197,34 +212,97 @@ body[data-layout="1"] .cols{grid-template-columns:minmax(0,1fr);grid-template-ar
         <button class="btn" type="button" id="fs">Fullscreen</button>
         <span class="lamp" id="peak">PEAK</span>
         <div id="ampMsg" aria-live="polite"></div>
-        <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Live sound visualizer"></canvas></div>
+
+        <div class="tabs" role="tablist" aria-label="Display">
+          <button class="tab" type="button" role="tab" id="tabWaves" data-tab="waves" aria-selected="true">Waves</button>
+          <button class="tab" type="button" role="tab" id="tabStage" data-tab="stage" aria-selected="false">Stage</button>
+          <button class="tab" type="button" role="tab" id="tabTuner" data-tab="tuner" aria-selected="false">Tuner</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="cv" role="img" aria-label="Live sound visualizer"></canvas>
+          <canvas id="sg" hidden role="img" aria-label="Anime girls playing on a stage that reacts to the sound"></canvas>
+          <div id="tunerPane" hidden>
+            <div id="tnNote">--</div>
+            <div id="tnHz">Press Start, then play a note</div>
+            <div class="tnbar" aria-hidden="true"><i id="tnNeedle"></i></div>
+            <div id="tnString"></div>
+          </div>
+        </div>
         <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
-        <div class="ctl">
+
+        <div id="optWaves" class="ctl">
           <div><label for="viz">Visual</label>
             <select id="viz"><option value="scope">Waveform</option><option value="bars">Spectrum bars</option><option value="rings">Aura rings</option></select></div>
+        </div>
+        <div id="optStage" hidden>
+          <div class="ctl">
+            <div><label for="slotA">Guitar girl (reacts to mids and highs)</label><select id="slotA"></select></div>
+            <div><label for="slotB">Bass girl (reacts to lows)</label><select id="slotB"></select></div>
+            <div><label for="anim">Dance style for your own art</label>
+              <select id="anim"><option value="bounce">Bounce</option><option value="sway">Sway</option><option value="pulse">Pulse</option><option value="shake">Shake</option></select></div>
+            <div><label for="sbg">Backdrop</label>
+              <select id="sbg"><option value="neon">Neon night</option><option value="sunset">Sunset</option><option value="midnight">Midnight blue</option></select></div>
+            <div><label for="sens">Reaction strength <output id="sensO"></output></label><input type="range" id="sens" min="50" max="300" value="120"></div>
+            <div><label for="cf">Add your own anime girl</label><input type="file" id="cf" accept="image/*" multiple></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="cut" checked> Cut out the white paper background</label>
+          <p class="small">Use your own drawings. Pictures you add here stay until you close the page. To keep them for good, put the image files in an <b>images</b> folder in your GitHub repo and list them in the CHARACTERS list in the code.</p>
+        </div>
+
+        <div class="ctl">
           <div><label for="vsrc">Show</label>
-            <select id="vsrc"><option value="wet">Sound after pedal</option><option value="dry">Clean sound</option></select></div>
+            <select id="vsrc"><option value="wet">Sound after the pedals</option><option value="dry">Clean sound</option></select></div>
           <div><label for="dtype">Pedal type</label>
             <select id="dtype"><option value="overdrive">Overdrive</option><option value="distortion">Distortion</option><option value="fuzz">Fuzz</option></select></div>
         </div>
+
+        <fieldset><legend>Presets</legend>
+          <div id="presetBtns"></div>
+          <div class="ctl">
+            <div><label for="myP">My presets (saved on this device)</label><select id="myP"><option value="">None saved yet</option></select></div>
+            <div><label for="pName">Name for a new preset</label><input type="text" id="pName" maxlength="24"></div>
+          </div>
+          <button class="btn" type="button" id="pSave">Save</button>
+          <button class="btn" type="button" id="pLoad">Load</button>
+          <button class="btn" type="button" id="pDel">Delete</button>
+        </fieldset>
+
+        <fieldset><legend>Amp and pedal</legend>
+          <div class="ctl">
+            <div><label for="gain">Input gain <output id="gainO"></output></label><input type="range" id="gain" min="0" max="300" value="100"></div>
+            <div><label for="drive">Drive <output id="driveO"></output></label><input type="range" id="drive" min="0" max="100" value="60"></div>
+            <div><label for="tone">Tone <output id="toneO"></output></label><input type="range" id="tone" min="0" max="100" value="60"></div>
+            <div><label for="mix">Blend, clean to distorted <output id="mixO"></output></label><input type="range" id="mix" min="0" max="100" value="100"></div>
+            <div><label for="vol">Volume <output id="volO"></output></label><input type="range" id="vol" min="0" max="100" value="50"></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>EQ</legend>
+          <div class="ctl">
+            <div><label for="eqL">Low <output id="eqLO"></output></label><input type="range" id="eqL" min="-12" max="12" value="0"></div>
+            <div><label for="eqM">Mid <output id="eqMO"></output></label><input type="range" id="eqM" min="-12" max="12" value="0"></div>
+            <div><label for="eqH">High <output id="eqHO"></output></label><input type="range" id="eqH" min="-12" max="12" value="0"></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>Delay and reverb</legend>
+          <div class="ctl">
+            <div><label for="dTime">Delay time <output id="dTimeO"></output></label><input type="range" id="dTime" min="50" max="900" value="350"></div>
+            <div><label for="dFb">Repeats <output id="dFbO"></output></label><input type="range" id="dFb" min="0" max="100" value="30"></div>
+            <div><label for="dMix">Delay level <output id="dMixO"></output></label><input type="range" id="dMix" min="0" max="100" value="0"></div>
+            <div><label for="rSize">Room size <output id="rSizeO"></output></label><input type="range" id="rSize" min="3" max="30" value="12"></div>
+            <div><label for="rMix">Reverb level <output id="rMixO"></output></label><input type="range" id="rMix" min="0" max="100" value="0"></div>
+          </div>
+        </fieldset>
         <div class="ctl">
-          <div><label for="gain">Input gain <output id="gainO"></output></label><input type="range" id="gain" min="0" max="300" value="100"></div>
-          <div><label for="drive">Drive <output id="driveO"></output></label><input type="range" id="drive" min="0" max="100" value="60"></div>
-          <div><label for="tone">Tone <output id="toneO"></output></label><input type="range" id="tone" min="0" max="100" value="60"></div>
-          <div><label for="mix">Blend, clean to distorted <output id="mixO"></output></label><input type="range" id="mix" min="0" max="100" value="100"></div>
-          <div><label for="vol">Volume <output id="volO"></output></label><input type="range" id="vol" min="0" max="100" value="50"></div>
-        </div>
-        <div class="ctl">
-          <label class="chk"><input type="checkbox" id="byp"> Bypass pedal (clean sound only)</label>
+          <label class="chk"><input type="checkbox" id="byp"> Bypass the pedal (clean sound only)</label>
           <label class="chk"><input type="checkbox" id="mon" checked> Hear it through my speakers or headphones</label>
         </div>
         <audio id="aud" loop></audio>
         <details>
           <summary><b>How to plug it in</b></summary>
-          <p><b>Easiest:</b> guitar or bass, then a 1/4" cable, into your USB audio interface's instrument input, then USB to your computer. This page works as your pedal, so you don't need an amp.</p>
+          <p><b>Easiest:</b> guitar or bass, then a 1/4" cable, into your USB audio interface's instrument input, then USB to your computer. This page works as your pedal board, so you don't need an amp.</p>
           <p><b>With an amp:</b> plug into the amp, then run the amp's <b>line out</b> or <b>headphone out</b> to the interface. Never connect an amp's speaker output to your interface or computer, because it can damage them.</p>
-          <p><b>Live input needs your own copy of this page.</b> Browsers block audio input inside Claude's preview. Open the saved file in Chrome or Edge, or host it on your own site, pick Live input, choose your interface, and wear headphones so the speakers don't squeal.</p>
-          <p><b>Delay:</b> a browser adds a little lag. To play, listen through your real amp. Use this page to watch and to hear distortion ideas.</p>
+          <p><b>Live input needs the real website.</b> Browsers block audio input inside Claude's preview. Open this page from your GitHub site, pick Live input, choose your interface, and wear headphones so the speakers don't squeal.</p>
+          <p><b>Delay:</b> a browser adds a little lag. To play, listen through your real amp. Use this page to watch, tune and try tones.</p>
         </details>
       </div></section>
 
@@ -536,37 +614,64 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
   var b = document.createElement('b'); b.textContent = c; $('digits').appendChild(b);
 });
 
-/* ===== Amp Lab: sound visualizer and pedal for guitar and bass ===== */
+/* ===== Amp Lab: visualizer, pedal board, tuner and anime stage for guitar and bass ===== */
 (function () {
   var ac = null, N = {}, stream = null, liveSrc = null, mediaSrc = null;
-  var running = false, raf = 0, demoTimer = 0, step = 0, frame = 0, accent = '#ff4fa3';
-  var cv = $('cv'), g = cv.getContext('2d');
-  var SLIDERS = ['gain', 'drive', 'tone', 'mix', 'vol'];
+  var running = false, raf = 0, demoTimer = 0, step = 0, frame = 0, accent = '#ff4fa3', tab = 'waves';
+  var cv = $('cv'), g = cv.getContext('2d'), sg = $('sg'), sx = sg.getContext('2d');
+  var ZERO = new Uint8Array(2048);
+
+  /* ===== EDIT ME: your own anime girls. Put image files in an "images" folder in the repo, then list them here. ===== */
+  var CHARACTERS = [
+    /* {name: 'My girl', src: 'images/my-girl.png'}, */
+  ];
+
+  var SLIDERS = ['gain', 'drive', 'tone', 'mix', 'vol', 'eqL', 'eqM', 'eqH', 'dTime', 'dFb', 'dMix', 'rSize', 'rMix'];
+  var db = function (v) { return (v > 0 ? '+' : '') + v + ' dB'; };
+  var pc = function (v) { return v + '%'; };
+  var FMT = {gain: pc, eqL: db, eqM: db, eqH: db, dFb: pc, dMix: pc, rMix: pc,
+    dTime: function (v) { return v + ' ms'; }, rSize: function (v) { return (v / 10).toFixed(1) + ' s'; }};
+
   /* Demo riff notes in Hz. Edit these to change the demo. */
   var RIFF = {
     guitar: [82.41, 82.41, 98, 82.41, 110, 82.41, 123.47, 98],
     bass: [41.2, 41.2, 49, 41.2, 55, 41.2, 61.74, 49]
   };
   /* Starting knob settings for each instrument. */
-  var PRESETS = {
-    guitar: {gain: 100, drive: 60, tone: 60, mix: 100, vol: 50, dtype: 'overdrive'},
-    bass: {gain: 100, drive: 45, tone: 45, mix: 55, vol: 50, dtype: 'overdrive'}
+  var BASE = {
+    guitar: {gain: 100, drive: 60, tone: 60, mix: 100, vol: 50, dtype: 'overdrive', eqL: 0, eqM: 0, eqH: 0, dTime: 350, dFb: 30, dMix: 0, rSize: 12, rMix: 0},
+    bass: {gain: 100, drive: 45, tone: 45, mix: 55, vol: 50, dtype: 'overdrive', eqL: 2, eqM: 0, eqH: 0, dTime: 350, dFb: 30, dMix: 0, rSize: 12, rMix: 0}
+  };
+  /* Named presets change only what they list. Everything else goes back to the instrument's starting settings. */
+  var NAMED = {
+    'Clean': {drive: 0, mix: 0, tone: 70, rMix: 10},
+    'Crunch': {drive: 40, tone: 60, mix: 100, eqL: 2, eqH: 1, rMix: 12},
+    'Heavy': {dtype: 'distortion', drive: 85, tone: 55, mix: 100, eqL: 3, eqM: -3, eqH: 2},
+    'Fuzz lead': {dtype: 'fuzz', drive: 70, tone: 65, mix: 100, dTime: 380, dFb: 35, dMix: 25, rMix: 20},
+    'Ambient': {drive: 25, tone: 50, mix: 60, dTime: 500, dFb: 50, dMix: 40, rSize: 25, rMix: 50},
+    'Bass grit': {dtype: 'overdrive', drive: 45, tone: 45, mix: 55, eqL: 3, eqM: 2, eqH: -2}
   };
 
   function inst() { return document.querySelector('input[name="inst"]:checked').value; }
   function msg(t) { $('ampMsg').textContent = t || ''; }
   function showVals() {
-    $('gainO').textContent = $('gain').value + '%';
-    ['drive', 'tone', 'mix', 'vol'].forEach(function (k) { $(k + 'O').textContent = $(k).value; });
+    SLIDERS.forEach(function (k) { var v = +$(k).value; $(k + 'O').textContent = FMT[k] ? FMT[k](v) : v; });
+    $('sensO').textContent = ($('sens').value / 100).toFixed(1) + 'x';
   }
   function explain(e) {
     var n = e && e.name;
-    if (n === 'NotAllowedError' || n === 'SecurityError') return 'The browser blocked audio input here. Live input works when you open your own copy of this page. The demo riff and audio files work anywhere.';
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'The browser blocked audio input here. Live input works on your own website. The demo riff and audio files work anywhere.';
     if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No audio input found. Plug in your interface and try again.';
     return (e && e.message) || 'Something went wrong. Try again.';
   }
+  function hexA(h, a) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(h || '');
+    if (!m) return 'rgba(255,79,163,' + a + ')';
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
 
-  /* The pedal: a curve that squashes loud peaks. */
+  /* ---------- The pedal curve ---------- */
   function curve(type, drive) {
     var n = 2048, c = new Float32Array(n), k = 1 + drive / 100 * 40, i, x;
     for (i = 0; i < n; i++) {
@@ -577,54 +682,84 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     }
     return c;
   }
+  function makeIR() {
+    if (!ac) return;
+    var len = Math.max(1, Math.floor(ac.sampleRate * (+$('rSize').value / 10))), buf = ac.createBuffer(2, len, ac.sampleRate), c, i, d;
+    for (c = 0; c < 2; c++) {
+      d = buf.getChannelData(c);
+      for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    N.conv.buffer = buf;
+  }
 
+  /* ---------- Audio graph ---------- */
   function build() {
     var AC = window.AudioContext || window.webkitAudioContext;
     ac = new AC({latencyHint: 'interactive'});
+    function bq(type, f, q) { var b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; }
     N.inGain = ac.createGain();
     N.inGain.channelCount = 1; N.inGain.channelCountMode = 'explicit';
     N.dryA = ac.createAnalyser(); N.wetA = ac.createAnalyser();
     N.dryA.fftSize = 4096; N.wetA.fftSize = 4096;
     N.dryA.smoothingTimeConstant = 0.75; N.wetA.smoothingTimeConstant = 0.75;
-    N.preHP = ac.createBiquadFilter(); N.preHP.type = 'highpass';
+    N.preHP = bq('highpass', 20);
     N.shaper = ac.createWaveShaper(); N.shaper.oversample = '4x';
-    N.postHP = ac.createBiquadFilter(); N.postHP.type = 'highpass'; N.postHP.frequency.value = 30;
-    N.tone = ac.createBiquadFilter(); N.tone.type = 'lowpass'; N.tone.Q.value = 0.7;
+    N.postHP = bq('highpass', 30);
+    N.tone = bq('lowpass', 4000, 0.7);
     N.wet = ac.createGain(); N.dry = ac.createGain(); N.sum = ac.createGain();
+    N.eqL = bq('lowshelf', 120); N.eqM = bq('peaking', 900, 0.8); N.eqH = bq('highshelf', 3500);
+    N.bus = ac.createGain();
+    N.delay = ac.createDelay(1.5); N.dFilt = bq('lowpass', 3200); N.fb = ac.createGain(); N.dWet = ac.createGain();
+    N.conv = ac.createConvolver(); N.rWet = ac.createGain();
     N.comp = ac.createDynamicsCompressor();
     N.comp.threshold.value = -12; N.comp.knee.value = 6; N.comp.ratio.value = 12;
     N.comp.attack.value = 0.003; N.comp.release.value = 0.12;
     N.master = ac.createGain(); N.mon = ac.createGain();
-    N.tbuf = new Float32Array(4096); N.fbuf = new Uint8Array(2048);
+    N.tbuf = new Float32Array(4096); N.tbuf2 = new Float32Array(4096); N.fbuf = new Uint8Array(2048);
+
     N.inGain.connect(N.dryA);
     N.inGain.connect(N.dry); N.dry.connect(N.sum);
     N.inGain.connect(N.preHP); N.preHP.connect(N.shaper); N.shaper.connect(N.postHP);
     N.postHP.connect(N.tone); N.tone.connect(N.wet); N.wet.connect(N.sum);
-    N.sum.connect(N.comp); N.comp.connect(N.master);
+    N.sum.connect(N.eqL); N.eqL.connect(N.eqM); N.eqM.connect(N.eqH); N.eqH.connect(N.bus);
+    N.bus.connect(N.comp);
+    N.bus.connect(N.delay); N.delay.connect(N.dFilt); N.dFilt.connect(N.dWet); N.dWet.connect(N.comp);
+    N.dFilt.connect(N.fb); N.fb.connect(N.delay);
+    N.bus.connect(N.conv); N.conv.connect(N.rWet); N.rWet.connect(N.comp);
+    N.comp.connect(N.master);
     N.master.connect(N.wetA); N.master.connect(N.mon); N.mon.connect(ac.destination);
+    makeIR();
     setParams();
   }
 
   function setParams() {
     if (!ac) return;
-    var t = ac.currentTime, mix = $('byp').checked ? 0 : +$('mix').value / 100;
+    var t = ac.currentTime, mix = $('byp').checked ? 0 : +$('mix').value / 100, bass = inst() === 'bass';
     N.inGain.gain.setTargetAtTime(+$('gain').value / 100, t, 0.02);
     /* On bass the distorted layer skips the lowest notes, so the clean layer keeps the low end. */
-    N.preHP.frequency.value = inst() === 'bass' ? 110 : 20;
+    N.preHP.frequency.value = bass ? 110 : 20;
     N.shaper.curve = curve($('dtype').value, +$('drive').value);
     N.tone.frequency.setTargetAtTime(800 * Math.pow(9000 / 800, +$('tone').value / 100), t, 0.02);
     N.wet.gain.setTargetAtTime(mix, t, 0.02);
     N.dry.gain.setTargetAtTime(1 - mix, t, 0.02);
+    N.eqL.gain.setTargetAtTime(+$('eqL').value, t, 0.02);
+    N.eqM.frequency.value = bass ? 500 : 900;
+    N.eqM.gain.setTargetAtTime(+$('eqM').value, t, 0.02);
+    N.eqH.gain.setTargetAtTime(+$('eqH').value, t, 0.02);
+    N.delay.delayTime.setTargetAtTime(+$('dTime').value / 1000, t, 0.05);
+    N.fb.gain.setTargetAtTime(+$('dFb').value / 100 * 0.85, t, 0.02);
+    N.dWet.gain.setTargetAtTime(+$('dMix').value / 100, t, 0.02);
+    N.rWet.gain.setTargetAtTime(+$('rMix').value / 100 * 1.5, t, 0.02);
     N.master.gain.setTargetAtTime(+$('vol').value / 100 * 0.8, t, 0.02);
     N.mon.gain.setTargetAtTime($('mon').checked ? 1 : 0, t, 0.02);
   }
 
-  /* Demo riff: a plucked synth note every 330 ms. */
+  /* ---------- Sources ---------- */
   function pluck() {
     var bass = inst() === 'bass', f = RIFF[bass ? 'bass' : 'guitar'][step++ % 8], t = ac.currentTime;
     var o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter(), env = ac.createGain();
     o1.type = 'sawtooth'; o1.frequency.value = f;
-    o2.type = bass ? 'triangle' : 'sawtooth'; o2.frequency.value = bass ? f * 2 : f * 1.498;
+    o2.type = bass ? 'triangle' : 'sawtooth'; o2.frequency.value = f * 2;
     lp.type = 'lowpass'; lp.frequency.value = bass ? 900 : 2200;
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(0.35, t + 0.01);
@@ -633,7 +768,6 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     o1.start(t); o2.start(t); o1.stop(t + 0.4); o2.stop(t + 0.4);
   }
   function startDemo() { step = 0; pluck(); demoTimer = setInterval(pluck, 330); }
-
   function fillDevices(list) {
     var sel = $('dev'), cur = '';
     try { cur = stream.getAudioTracks()[0].getSettings().deviceId || ''; } catch (e) {}
@@ -646,9 +780,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     });
   }
   function startLive() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      return Promise.reject({name: 'SecurityError'});
-    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject({name: 'SecurityError'});
     var c = {audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}};
     if ($('dev').value) c.audio.deviceId = {exact: $('dev').value};
     return navigator.mediaDevices.getUserMedia(c).then(function (s) {
@@ -672,7 +804,6 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     if (mediaSrc) { try { mediaSrc.disconnect(); } catch (e) {} }
     $('aud').pause();
   }
-
   function start() {
     msg('');
     try { if (!ac) build(); } catch (e) { msg('This browser cannot do live audio. Try Chrome or Edge.'); return; }
@@ -682,19 +813,23 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
       if (s === 'file') return startFile();
       startDemo();
     }).then(function () {
-      running = true; $('go').textContent = 'Stop'; cancelAnimationFrame(raf); loop();
+      running = true; $('go').textContent = 'Stop'; cancelAnimationFrame(raf); raf = 0; ensureLoop();
     }).catch(function (e) { stopSources(); msg(explain(e)); });
   }
   function stop() {
-    stopSources(); running = false; cancelAnimationFrame(raf);
-    $('go').textContent = 'Start'; idle();
+    stopSources(); running = false; cancelAnimationFrame(raf); raf = 0;
+    $('go').textContent = 'Start';
+    if (tab === 'waves') idle();
+    if (tab === 'tuner') tunerIdle();
+    $('peak').classList.remove('on'); $('lvl').style.width = '0';
+    ensureLoop();
   }
 
-  /* Drawing */
-  function fit() {
-    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  /* ---------- Canvas helpers ---------- */
+  function fit(c) {
+    var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
     var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     return d;
   }
   function glow(d, width) {
@@ -702,7 +837,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     g.shadowColor = accent; g.shadowBlur = 12 * d;
   }
   function idle() {
-    var d = fit(), w = cv.width, h = cv.height;
+    var d = fit(cv), w = cv.width, h = cv.height;
     g.shadowBlur = 0;
     g.fillStyle = '#0b0a1a'; g.fillRect(0, 0, w, h);
     g.globalAlpha = 0.6; glow(d, 2);
@@ -710,24 +845,15 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     g.globalAlpha = 1; g.shadowBlur = 0;
     g.fillStyle = '#ffffff'; g.font = (14 * d) + 'px Verdana, sans-serif'; g.textAlign = 'center';
     g.fillText('Press Start to see your sound', w / 2, h / 2 - 16 * d);
-    $('peak').classList.remove('on'); $('lvl').style.width = '0';
   }
-  function loop() { raf = requestAnimationFrame(loop); draw(); }
-  function draw() {
-    var d = fit(), w = cv.width, h = cv.height, i, x, y, s = 0;
-    var a = $('vsrc').value === 'dry' ? N.dryA : N.wetA, t = N.tbuf, mode = $('viz').value;
-    if (!(frame++ % 60)) accent = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '').trim() || accent;
-    a.getFloatTimeDomainData(t);
-    var pk = 0, sum = 0;
-    for (i = 0; i < t.length; i++) { var v = Math.abs(t[i]); if (v > pk) pk = v; sum += t[i] * t[i]; }
-    var rms = Math.sqrt(sum / t.length);
-    $('peak').classList.toggle('on', pk > 0.98);
-    $('lvl').style.width = Math.min(100, rms * 350) + '%';
+
+  /* ---------- Waves tab ---------- */
+  function drawWaves(a) {
+    var d = fit(cv), w = cv.width, h = cv.height, t = N.tbuf, mode = $('viz').value, i, x, y, s = 0;
     g.shadowBlur = 0; g.fillStyle = '#0b0a1a'; g.fillRect(0, 0, w, h);
     g.globalAlpha = 0.25; g.strokeStyle = '#ffffff'; g.lineWidth = d;
     g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); g.globalAlpha = 1;
     for (i = 0; i < 2048; i++) { if (t[i] < 0 && t[i + 1] >= 0) { s = i; break; } }
-
     if (mode === 'bars') {
       var f = N.fbuf, n = 40, bass = inst() === 'bass', fmin = bass ? 30 : 70, fmax = bass ? 1500 : 5000;
       var binHz = ac.sampleRate / a.fftSize, bw = w / n, grad = g.createLinearGradient(0, h, 0, 0);
@@ -742,7 +868,7 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
         g.fillRect(i * bw + bw * 0.15, h - bh, bw * 0.7, bh);
       }
     } else if (mode === 'rings') {
-      var cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.24, boost = 1 + Math.min(rms * 3, 0.6), k;
+      var cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.24, boost = 1 + Math.min(S_rms * 3, 0.6), k;
       for (k = 0; k < 3; k++) {
         g.globalAlpha = 0.35 - k * 0.1; glow(d, 2);
         g.beginPath(); g.arc(cx, cy, base * boost * (1 + k * 0.35), 0, Math.PI * 2); g.stroke();
@@ -766,37 +892,388 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     }
     g.shadowBlur = 0;
   }
+  var S_rms = 0;
 
-  /* Controls */
-  function applyPreset(k) {
-    var p = PRESETS[k];
-    SLIDERS.forEach(function (id) { $(id).value = p[id]; });
-    $('dtype').value = p.dtype; showVals(); setParams();
+  /* ---------- Tuner tab ---------- */
+  var NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  var STRINGS = {
+    guitar: [['E2', 82.41], ['A2', 110], ['D3', 146.83], ['G3', 196], ['B3', 246.94], ['E4', 329.63]],
+    bass: [['E1', 41.2], ['A1', 55], ['D2', 73.42], ['G2', 98]]
+  };
+  var recent = [], misses = 0;
+  function noteInfo(f) {
+    var m = 69 + 12 * Math.log(f / 440) / Math.LN2, r = Math.round(m);
+    return {name: NAMES[((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1), cents: (m - r) * 100};
   }
-  function rows() {
-    var s = $('src').value;
-    $('devRow').hidden = s !== 'live'; $('fileRow').hidden = s !== 'file';
+  /* YIN pitch detection: finds the repeating period in the clean signal. */
+  function detect(buf, sr, fmin, fmax) {
+    var W = 2048, maxLag = Math.min(Math.floor(sr / fmin), buf.length - W - 2), minLag = Math.max(2, Math.floor(sr / fmax));
+    var d = new Float32Array(maxLag + 2), tau, i, sum, run = 0, diff;
+    for (tau = 1; tau <= maxLag; tau++) {
+      sum = 0;
+      for (i = 0; i < W; i++) { diff = buf[i] - buf[i + tau]; sum += diff * diff; }
+      run += sum;
+      d[tau] = run ? sum * tau / run : 1;
+    }
+    for (tau = minLag; tau < maxLag; tau++) {
+      if (d[tau] < 0.15) {
+        while (tau + 1 < maxLag && d[tau + 1] < d[tau]) tau++;
+        var s0 = d[tau - 1], s1 = d[tau], s2 = d[tau + 1], den = 2 * (2 * s1 - s2 - s0), shift = den ? (s2 - s0) / den : 0;
+        return sr / (tau + shift);
+      }
+    }
+    return -1;
   }
-  function onCtl() {
+  function tunerIdle() {
+    $('tnNote').textContent = '--'; $('tnNote').classList.remove('ok');
+    $('tnHz').textContent = 'Press Start, then play a note';
+    $('tnString').textContent = ''; $('tnNeedle').style.left = '50%';
+  }
+  function drawTuner() {
+    if (frame % 4) return;
+    var bass = inst() === 'bass', t = N.tbuf2, sum = 0, i;
+    N.dryA.getFloatTimeDomainData(t);
+    for (i = 0; i < 2048; i++) sum += t[i] * t[i];
+    var f = Math.sqrt(sum / 2048) > 0.01 ? detect(t, ac.sampleRate, bass ? 30 : 70, bass ? 400 : 1100) : -1;
+    if (f > 0) { recent.push(f); if (recent.length > 5) recent.shift(); misses = 0; }
+    else if (++misses > 8) { recent = []; tunerIdle(); $('tnHz').textContent = 'Listening...'; return; }
+    if (!recent.length) return;
+    var med = recent.slice().sort(function (a, b) { return a - b; })[Math.floor(recent.length / 2)];
+    var ni = noteInfo(med), best = null, bd = 1e9;
+    STRINGS[bass ? 'bass' : 'guitar'].forEach(function (s) {
+      var dist = Math.abs(Math.log(med / s[1]));
+      if (dist < bd) { bd = dist; best = s; }
+    });
+    $('tnNote').textContent = ni.name;
+    $('tnNote').classList.toggle('ok', Math.abs(ni.cents) < 5);
+    $('tnHz').textContent = med.toFixed(1) + ' Hz, ' + (ni.cents >= 0 ? '+' : '') + ni.cents.toFixed(0) + ' cents';
+    $('tnNeedle').style.left = (50 + Math.max(-50, Math.min(50, ni.cents))) + '%';
+    $('tnString').textContent = 'Closest string: ' + best[0] + ' (' + best[1] + ' Hz)';
+  }
+
+  /* ---------- Stage tab: characters ---------- */
+  var ROSTER = [{id: 'pip', name: 'Pip (built-in)', built: 'pip'}, {id: 'bea', name: 'Bea (built-in)', built: 'bea'}], uid = 0;
+  var SA = {e: 0, prev: 0, hit: 0, ph: 0, x: 0}, SB = {e: 0, prev: 0, hit: 0, ph: 2.1, x: 0}, PART = [];
+  var BG = {neon: ['#120a2b', '#2a1056'], sunset: ['#26103a', '#7a2a55'], midnight: ['#04060e', '#0d2a4a']};
+  var PAL = {
+    pip: {hair: '#b48cff', hair2: '#8f63e8', skin: '#ffe0cf', eye: '#4a8cff', top: '#ffffff', skirt: '#ff5fa2', shoe: '#3a2a5a', inst: '#2ad4b8', neck: '#7a4b2a', ink: '#2a1b3d', style: 'twin', bass: false, clip: '#ffd54a'},
+    bea: {hair: '#2b3a67', hair2: '#1f2a4d', skin: '#f7d3c1', eye: '#ff6b6b', top: '#2d3558', skirt: '#ffb703', shoe: '#14121f', inst: '#ff4d6d', neck: '#5b3a22', ink: '#14102a', style: 'bob', bass: true, clip: '#7ee7ff'}
+  };
+  function byId(id) { for (var i = 0; i < ROSTER.length; i++) if (ROSTER[i].id === id) return ROSTER[i]; return null; }
+  function fillSlots() {
+    ['slotA', 'slotB'].forEach(function (sid) {
+      var sel = $(sid), keep = sel.value;
+      sel.textContent = '';
+      ROSTER.concat([{id: 'none', name: 'None'}]).forEach(function (it) {
+        var o = document.createElement('option'); o.value = it.id; o.textContent = it.name; sel.appendChild(o);
+      });
+      if (keep && (keep === 'none' || byId(keep))) sel.value = keep;
+      else sel.value = sid === 'slotA' ? 'pip' : 'bea';
+    });
+  }
+  function addItem(name, img) {
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, sc = Math.min(1, 600 / Math.max(iw, ih));
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw * sc)); c.height = Math.max(1, Math.round(ih * sc));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    var it = {id: 'u' + (uid++), name: name, orig: c, cutCv: null};
+    ROSTER.push(it); fillSlots();
+    return it;
+  }
+  /* Turns near-white paper into see-through pixels, with a soft edge. */
+  function cutOf(it) {
+    if (it.cutCv) return it.cutCv;
+    var c = document.createElement('canvas'); c.width = it.orig.width; c.height = it.orig.height;
+    var cx = c.getContext('2d'); cx.drawImage(it.orig, 0, 0);
+    try {
+      var im = cx.getImageData(0, 0, c.width, c.height), p = im.data, i, m;
+      for (i = 0; i < p.length; i += 4) {
+        m = Math.min(p[i], p[i + 1], p[i + 2]);
+        if (m > 230) p[i + 3] = 0; else if (m > 195) p[i + 3] = p[i + 3] * (230 - m) / 35;
+      }
+      cx.putImageData(im, 0, 0);
+    } catch (e) { it.cutCv = it.orig; return it.orig; }
+    it.cutCv = c; return c;
+  }
+  CHARACTERS.forEach(function (ch) {
+    var im = new Image(); im.onload = function () { addItem(ch.name, im); }; im.src = ch.src;
+  });
+
+  function star(c, x, y, r, n, inner) {
+    var i, ang, rad;
+    c.beginPath();
+    for (i = 0; i < n * 2; i++) {
+      ang = i * Math.PI / n - Math.PI / 2; rad = i % 2 ? r * inner : r;
+      if (i) c.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad); else c.moveTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+    }
+    c.closePath();
+  }
+
+  /* Built-in original characters, drawn with shapes. S holds the sound energy, t is time in seconds. */
+  function girl(c, x, y, H, S, t, P) {
+    var u = H / 255, e = S.e;
+    var dy = -(Math.abs(Math.sin(t * 5 + S.ph)) * e * 14 + Math.sin(t * 2 + S.ph) * 1.5) * u;
+    var rot = Math.sin(t * 3 + S.ph) * (0.02 + e * 0.07), sq = 1 + S.hit * 0.07;
+    function ell(cx, cy, rx, ry, fill, r) {
+      c.beginPath(); c.ellipse(cx * u, cy * u, Math.max(0.1, rx * u), Math.max(0.1, ry * u), r || 0, 0, 7);
+      c.fillStyle = fill; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
+    }
+    function rr(x0, y0, w, h, r, fill) {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x0 * u, y0 * u, w * u, h * u, r * u); else c.rect(x0 * u, y0 * u, w * u, h * u);
+      c.fillStyle = fill; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
+    }
+    function limb(x1, y1, x2, y2) {
+      c.lineCap = 'round'; c.strokeStyle = P.ink; c.lineWidth = 11 * u;
+      c.beginPath(); c.moveTo(x1 * u, y1 * u); c.lineTo(x2 * u, y2 * u); c.stroke();
+      c.strokeStyle = P.skin; c.lineWidth = 7.5 * u; c.stroke();
+    }
+    c.save(); c.translate(x, y + dy); c.rotate(rot); c.scale(1 / sq, sq); c.lineJoin = 'round';
+    var sw = Math.sin(t * 3 + S.ph + 1) * (0.1 + e * 0.35);
+    /* back hair */
+    if (P.style === 'twin') {
+      [-1, 1].forEach(function (s) {
+        c.save(); c.translate(s * 32 * u, -208 * u); c.rotate(s * 0.22 + sw); ell(0, 44, 15, 50, P.hair2); c.restore();
+      });
+    } else { ell(sw * 6, -190, 44, 46, P.hair2); }
+    /* legs and shoes */
+    rr(-20, -72, 13, 70, 6, P.skin); rr(7, -72, 13, 70, 6, P.skin);
+    ell(-13, -3, 12, 6, P.shoe); ell(13, -3, 12, 6, P.shoe);
+    /* skirt and top */
+    var sk = Math.sin(t * 3 + S.ph) * (2 + e * 5);
+    c.beginPath(); c.moveTo(-26 * u, -112 * u); c.lineTo(26 * u, -112 * u); c.lineTo((40 + sk) * u, -66 * u); c.lineTo((-40 + sk) * u, -66 * u); c.closePath();
+    c.fillStyle = P.skirt; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
+    rr(-22, -152, 44, 44, 10, P.top);
+    ell(0, -150, 6, 4, P.clip);
+    /* instrument */
+    var nl = P.bass ? 118 : 92, th = 0.45;
+    c.save(); c.translate(16 * u, -106 * u); c.rotate(th);
+    rr(-nl - 6, -4.5, nl, 9, 3, P.neck);
+    rr(-nl - 20, -7, 16, 14, 4, P.inst);
+    ell(0, 0, 27, 21, P.inst);
+    ell(2, 0, 8, 8, '#1a1428');
+    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = u; c.beginPath(); c.moveTo((-nl - 8) * u, 0); c.lineTo(10 * u, 0); c.stroke();
+    c.restore();
+    /* arms and hands */
+    var fx = 16 - nl * 0.55 * Math.cos(th), fy = -106 - nl * 0.55 * Math.sin(th);
+    var hx = 20, hy = -104 + Math.sin(t * 16 + S.ph) * e * 7;
+    limb(-16, -146, fx, fy); limb(16, -146, hx, hy);
+    ell(fx, fy, 5.5, 5.5, P.skin); ell(hx, hy, 5.5, 5.5, P.skin);
+    /* head */
+    ell(0, -196, 35, 33, P.skin);
+    ell(-34, -186, 6, 20, P.hair); ell(34, -186, 6, 20, P.hair);
+    var bl = (t % 3.8) < 0.12 ? 0.12 : 1;
+    [-1, 1].forEach(function (s) {
+      var ex = s * 14, ey = -194, ry = 11 * bl;
+      ell(ex, ey, 8.5, ry, '#ffffff');
+      ell(ex, ey + 1, 6.5, ry * 0.92, P.eye);
+      ell(ex, ey + 1.5, 3.2, ry * 0.55, '#15101f');
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc((ex - 2.2) * u, (ey - 3.5 * bl) * u, 2.2 * u, 0, 7); c.fill();
+      c.strokeStyle = P.ink; c.lineWidth = 2.5 * u; c.beginPath();
+      c.moveTo((ex - 10) * u, (ey - ry + 2) * u); c.quadraticCurveTo(ex * u, (ey - ry - 5) * u, (ex + 10) * u, (ey - ry + 2) * u); c.stroke();
+    });
+    c.fillStyle = 'rgba(255,110,140,0.4)';
+    [-1, 1].forEach(function (s) { c.beginPath(); c.ellipse(s * 23 * u, -183 * u, 6 * u, 3.5 * u, 0, 0, 7); c.fill(); });
+    var mo = Math.min(1, e * 1.5);
+    if (mo < 0.12) { c.strokeStyle = P.ink; c.lineWidth = 2 * u; c.beginPath(); c.arc(0, -183 * u, 5 * u, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
+    else ell(0, -180, 4 + mo * 2.5, 2 + mo * 6, '#8a2a3a');
+    /* bangs and hair clip */
+    c.beginPath(); c.moveTo(-37 * u, -198 * u); c.quadraticCurveTo(-36 * u, -240 * u, 0, -241 * u); c.quadraticCurveTo(36 * u, -240 * u, 37 * u, -198 * u);
+    c.lineTo(27 * u, -210 * u); c.lineTo(17 * u, -194 * u); c.lineTo(6 * u, -212 * u); c.lineTo(-6 * u, -196 * u); c.lineTo(-17 * u, -212 * u); c.lineTo(-27 * u, -196 * u); c.closePath();
+    c.fillStyle = P.hair; c.fill(); c.lineWidth = 2 * u; c.strokeStyle = P.ink; c.stroke();
+    star(c, 24 * u, -226 * u, 8 * u, 5, 0.5); c.fillStyle = P.clip; c.fill(); c.stroke();
+    c.restore();
+  }
+
+  /* Your own pictures get these dance moves. */
+  function sprite(it, x, base, H, maxW, S, t, style) {
+    var img = $('cut').checked ? cutOf(it) : it.orig, ar = img.width / img.height, h = H, w = H * ar;
+    if (w > maxW) { w = maxW; h = w / ar; }
+    var e = S.e, hit = S.hit, dx = 0, dy = -Math.sin(t * 2 + S.ph) * 0.008 * H, rot = 0, sc = 1, sy = 1;
+    if (style === 'bounce') { dy -= Math.abs(Math.sin(t * 6 + S.ph)) * e * 0.1 * H; sy = 1 + hit * 0.08; }
+    else if (style === 'sway') { rot = Math.sin(t * 4 + S.ph) * (0.03 + e * 0.18); dy -= e * 0.03 * H; }
+    else if (style === 'pulse') { sc = 1 + e * 0.14 + hit * 0.08; }
+    else { dx = Math.sin(t * 45) * hit * 0.02 * H; dy -= e * 0.04 * H; rot = Math.sin(t * 30) * hit * 0.04; }
+    var gr = sx.createRadialGradient(S.x, base - h * 0.5, 0, S.x, base - h * 0.5, h * 0.7);
+    gr.addColorStop(0, hexA(accent, 0.12 + e * 0.4)); gr.addColorStop(1, hexA(accent, 0));
+    sx.fillStyle = gr; sx.fillRect(S.x - h, base - h * 1.3, h * 2, h * 1.6);
+    sx.save(); sx.translate(x + dx, base + dy); sx.rotate(rot); sx.scale(sc / sy, sc * sy);
+    sx.drawImage(img, -w / 2, -h, w, h);
+    sx.restore();
+  }
+
+  function drawStage(a) {
+    var d = fit(sg), W = sg.width, H = sg.height, t = performance.now() / 1000, i, j;
+    var live = a && running, f = ZERO;
+    if (live) { a.getByteFrequencyData(N.fbuf); f = N.fbuf; }
+    var binHz = ac ? ac.sampleRate / 4096 : 11, sens = +$('sens').value / 100;
+    function raw(lo, hi) {
+      var b0 = Math.max(1, Math.floor(lo / binHz)), b1 = Math.min(f.length - 1, Math.ceil(hi / binHz)), m = 0, k;
+      for (k = b0; k <= b1; k++) if (f[k] > m) m = f[k];
+      return Math.min(1, Math.pow(m / 255, 1.4) * sens);
+    }
+    var act = [], itA = byId($('slotA').value), itB = byId($('slotB').value);
+    if (itA) act.push({it: itA, S: SA, lo: 200, hi: 5000, label: 'Guitar girl'});
+    if (itB) act.push({it: itB, S: SB, lo: 35, hi: 220, label: 'Bass girl'});
+    act.forEach(function (o, k) {
+      var S = o.S, r = raw(o.lo, o.hi), dl = r - S.prev, was = S.hit;
+      S.prev = r; S.e += (r - S.e) * 0.4;
+      if (dl > 0.15) { S.hit = 1; if (was < 0.5) spawn(S.x || W / 2, H * 0.55); } else S.hit *= 0.88;
+      S.x = W * (act.length === 2 ? (k ? 0.7 : 0.3) : 0.5);
+    });
+    /* backdrop */
+    var colors = BG[$('sbg').value] || BG.neon, fy = H * 0.9, gr = sx.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, colors[0]); gr.addColorStop(1, colors[1]);
+    sx.shadowBlur = 0; sx.fillStyle = gr; sx.fillRect(0, 0, W, H);
+    var n = 36, bw = W / n, fmin = 40, fmax = 5000;
+    sx.fillStyle = hexA(accent, 0.3);
+    for (i = 0; i < n; i++) {
+      var b0 = Math.floor(fmin * Math.pow(fmax / fmin, i / n) / binHz), b1 = Math.max(b0, Math.ceil(fmin * Math.pow(fmax / fmin, (i + 1) / n) / binHz)), m = 0;
+      for (j = b0; j <= b1 && j < f.length; j++) if (f[j] > m) m = f[j];
+      var bh = Math.pow(m / 255, 1.3) * H * 0.45;
+      sx.fillRect(i * bw + bw * 0.12, fy - bh, bw * 0.76, bh);
+    }
+    act.forEach(function (o) {
+      var lg = sx.createLinearGradient(0, 0, 0, fy);
+      lg.addColorStop(0, hexA(accent, 0.1 + o.S.e * 0.3)); lg.addColorStop(1, hexA(accent, 0));
+      sx.fillStyle = lg; sx.beginPath(); sx.moveTo(o.S.x, 0); sx.lineTo(o.S.x - W * 0.17, fy); sx.lineTo(o.S.x + W * 0.17, fy); sx.closePath(); sx.fill();
+    });
+    sx.fillStyle = 'rgba(0,0,0,0.35)'; sx.fillRect(0, fy, W, H - fy);
+    sx.strokeStyle = accent; sx.lineWidth = 2 * d; sx.globalAlpha = 0.7;
+    sx.beginPath(); sx.moveTo(0, fy); sx.lineTo(W, fy); sx.stroke(); sx.globalAlpha = 1;
+    /* characters */
+    var ch = H * 0.78, base = H * 0.93;
+    act.forEach(function (o) {
+      if (o.it.built) girl(sx, o.S.x, base, ch, o.S, t, PAL[o.it.built]);
+      else sprite(o.it, o.S.x, base, ch, W * (act.length === 2 ? 0.4 : 0.6), o.S, t, $('anim').value);
+      sx.fillStyle = 'rgba(255,255,255,0.85)'; sx.font = (11 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
+      sx.fillText(o.label + ': ' + o.it.name.replace(' (built-in)', ''), o.S.x, H * 0.985);
+    });
+    if (!act.length) {
+      sx.fillStyle = '#fff'; sx.font = (14 * d) + 'px Verdana, sans-serif'; sx.textAlign = 'center';
+      sx.fillText('Pick a character for the stage', W / 2, H / 2);
+    }
+    /* sparkles on hits */
+    PART = PART.filter(function (p) { return p.life > 0; });
+    PART.forEach(function (p) {
+      p.x += p.vx * d; p.y += p.vy * d; p.vy += 0.04 * d; p.life -= 0.02;
+      sx.globalAlpha = Math.max(0, p.life); sx.fillStyle = '#fff6b0';
+      star(sx, p.x, p.y, p.s * d, 4, 0.35); sx.fill();
+    });
+    sx.globalAlpha = 1;
+  }
+  function spawn(x, y) {
+    var k;
+    for (k = 0; k < 6 && PART.length < 80; k++) {
+      PART.push({x: x + (Math.random() - 0.5) * 80, y: y, vx: (Math.random() - 0.5) * 2.4, vy: -1 - Math.random() * 2, life: 1, s: 5 + Math.random() * 7});
+    }
+  }
+
+  /* ---------- Loop and tabs ---------- */
+  function ensureLoop() { if (!raf && (running || tab === 'stage')) loop(); }
+  function loop() {
+    if (!running && tab !== 'stage') { raf = 0; return; }
+    raf = requestAnimationFrame(loop);
+    draw();
+  }
+  function draw() {
+    var a = ac ? ($('vsrc').value === 'dry' ? N.dryA : N.wetA) : null, i;
+    frame++;
+    if (frame % 60 === 1) accent = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '').trim() || accent;
+    if (a && running) {
+      var t = N.tbuf, pk = 0, sum = 0, v;
+      a.getFloatTimeDomainData(t);
+      for (i = 0; i < t.length; i++) { v = Math.abs(t[i]); if (v > pk) pk = v; sum += t[i] * t[i]; }
+      S_rms = Math.sqrt(sum / t.length);
+      $('peak').classList.toggle('on', pk > 0.98);
+      $('lvl').style.width = Math.min(100, S_rms * 350) + '%';
+    }
+    if (tab === 'stage') drawStage(a);
+    else if (tab === 'tuner') drawTuner();
+    else if (a && running) drawWaves(a);
+  }
+  function setTab(name) {
+    tab = name;
+    ['waves', 'stage', 'tuner'].forEach(function (k) {
+      $('tab' + k.charAt(0).toUpperCase() + k.slice(1)).setAttribute('aria-selected', String(k === name));
+    });
+    cv.hidden = name !== 'waves'; sg.hidden = name !== 'stage'; $('tunerPane').hidden = name !== 'tuner';
+    $('optWaves').hidden = name !== 'waves'; $('optStage').hidden = name !== 'stage';
+    if (name === 'waves' && !running) idle();
+    if (name === 'tuner' && !running) tunerIdle();
+    if (name === 'tuner') { recent = []; misses = 0; }
+    ensureLoop();
+  }
+
+  /* ---------- Presets ---------- */
+  function setAll(o) {
+    SLIDERS.forEach(function (id) { if (id in o) $(id).value = o[id]; });
+    if (o.dtype) $('dtype').value = o.dtype;
+    if ('byp' in o) $('byp').checked = !!o.byp;
+    showVals(); makeIR(); setParams();
+  }
+  function collect() {
+    var o = {dtype: $('dtype').value, byp: $('byp').checked};
+    SLIDERS.forEach(function (id) { o[id] = +$(id).value; });
+    return o;
+  }
+  function applyNamed(name) {
+    var o = {}, k, b = BASE[inst()], n = NAMED[name];
+    for (k in b) o[k] = b[k];
+    for (k in n) o[k] = n[k];
+    o.byp = false; setAll(o);
+  }
+  var PK = 'amplab-presets-v1', mine = {};
+  try { mine = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) {}
+  function drawMine(sel) {
+    var s = $('myP'), k, any = false;
+    s.textContent = '';
+    for (k in mine) { any = true; var o = document.createElement('option'); o.value = k; o.textContent = k; s.appendChild(o); }
+    if (!any) { var o2 = document.createElement('option'); o2.value = ''; o2.textContent = 'None saved yet'; s.appendChild(o2); }
+    if (sel && mine[sel]) s.value = sel;
+  }
+  function saveMine() { try { localStorage.setItem(PK, JSON.stringify(mine)); } catch (e) {} }
+  Object.keys(NAMED).forEach(function (name) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = name;
+    b.addEventListener('click', function () { applyNamed(name); msg('Preset: ' + name); });
+    $('presetBtns').appendChild(b);
+  });
+  $('pSave').addEventListener('click', function () {
+    var n = $('pName').value.trim().slice(0, 24);
+    if (!n) { msg('Type a name for your preset first.'); return; }
+    mine[n] = collect(); saveMine(); drawMine(n); msg('Saved ' + n + ' on this device.');
+  });
+  $('pLoad').addEventListener('click', function () {
+    var k = $('myP').value;
+    if (k && mine[k]) { setAll(mine[k]); msg('Loaded ' + k + '.'); }
+  });
+  $('pDel').addEventListener('click', function () {
+    var k = $('myP').value;
+    if (k && mine[k]) { delete mine[k]; saveMine(); drawMine(); msg('Deleted ' + k + '.'); }
+  });
+
+  /* ---------- Wiring ---------- */
+  function onCtl(ev) {
     showVals(); setParams();
+    if (this.id === 'rSize' && ev.type === 'change') makeIR();
     if (this.id === 'mon' && this.checked && $('src').value === 'live') msg('Wear headphones with live input, or the speakers can squeal.');
   }
-  SLIDERS.concat(['dtype', 'byp', 'mon']).forEach(function (id) {
+  SLIDERS.concat(['dtype', 'byp', 'mon', 'sens']).forEach(function (id) {
     $(id).addEventListener('input', onCtl); $(id).addEventListener('change', onCtl);
   });
   Array.prototype.forEach.call(document.querySelectorAll('input[name="inst"]'), function (r) {
-    r.addEventListener('change', function () { applyPreset(inst()); });
+    r.addEventListener('change', function () { setAll(BASE[inst()]); recent = []; });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+  function rows() { var s = $('src').value; $('devRow').hidden = s !== 'live'; $('fileRow').hidden = s !== 'file'; }
   $('src').addEventListener('change', function () {
     if (running) stop();
     $('mon').checked = $('src').value !== 'live';
     rows(); setParams(); msg('');
   });
   $('dev').addEventListener('change', function () {
-    if (running && $('src').value === 'live') {
-      stopSources();
-      startLive().catch(function (e) { stop(); msg(explain(e)); });
-    }
+    if (running && $('src').value === 'live') { stopSources(); startLive().catch(function (e) { stop(); msg(explain(e)); }); }
   });
   $('af').addEventListener('change', function () {
     var f = this.files[0], a = $('aud');
@@ -806,17 +1283,33 @@ String(visits).padStart(5, '0').split('').forEach(function (c) {
     if (running && $('src').value === 'file') a.play();
     msg('Loaded ' + f.name + '. Press Start.');
   });
+  $('cf').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files, 0, 8), k = 0;
+    files.forEach(function (f) {
+      if (ROSTER.length >= 14) { msg('The stage roster is full.'); return; }
+      var url = URL.createObjectURL(f), im = new Image(), idx = k++;
+      im.onload = function () {
+        var it = addItem(f.name.replace(/\.[^.]+$/, '').slice(0, 24), im);
+        URL.revokeObjectURL(url);
+        if (idx === 0) $('slotA').value = it.id; else if (idx === 1) $('slotB').value = it.id;
+        msg('Added ' + it.name + ' to the stage.');
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); msg('Could not read ' + f.name + '. Try a PNG or JPG.'); };
+      im.src = url;
+    });
+    this.value = '';
+  });
   $('go').addEventListener('click', function () { if (running) stop(); else start(); });
   $('fs').addEventListener('click', function () {
-    var st = $('stage'), blocked = function () { msg('Fullscreen is blocked here. It works on your own copy of the page.'); };
+    var st = $('stage'), blocked = function () { msg('Fullscreen is blocked here. It works on your own website.'); };
     try {
       if (document.fullscreenElement) document.exitFullscreen();
       else { var p = st.requestFullscreen && st.requestFullscreen(); if (p && p.catch) p.catch(blocked); else if (!p) blocked(); }
     } catch (e) { blocked(); }
   });
-  window.addEventListener('resize', function () { if (!running) idle(); });
+  window.addEventListener('resize', function () { if (!running && tab === 'waves') idle(); });
 
-  showVals(); rows(); idle();
+  fillSlots(); drawMine(); showVals(); rows(); idle();
 })();
 
 syncFields();
